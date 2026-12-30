@@ -788,7 +788,7 @@
         </div>
 
         <div class="switch-row">
-          <span>🔇 靜音純閱讀模式（聽力題顯示文字，方便通勤無耳機）</span>
+          <span>🔇 靜音純閱讀模式（聽力題直接顯示題目文字，方便通勤無耳機）</span>
           <input type="checkbox" id="set-silent" onchange="saveSettings()" style="width:18px;height:18px;" />
         </div>
         <div class="switch-row">
@@ -2901,6 +2901,15 @@ listening 用 Part 2、3 個選項並附 optionsZh；reading 用 Part 6 或 Part
       } catch (e) {}
     }
 
+    // 聽不懂時可先看題目原文，不影響作答
+    function showListeningText(qId) {
+      const el = document.getElementById('listen-prompt');
+      const q = getQuestion(qId);
+      if (!el || !q) return;
+      el.removeAttribute('style');
+      el.textContent = q.prompt;
+    }
+
     function speakQuestion(qId, includeOptions) {
       const q = getQuestion(qId);
       if (!q) return;
@@ -3359,7 +3368,7 @@ listening 用 Part 2、3 個選項並附 optionsZh；reading 用 Part 6 或 Part
         if (state.settings.silentMode || reveal) {
           promptHtml = `<p class="q-prompt">${escapeHtml(q.prompt)}</p>`;
         } else {
-          promptHtml = `<p class="q-prompt" style="color:#64748b; font-size:15px;">（聽力作答中，點擊「播題目」作答，或在設定切換靜音純閱讀）</p>`;
+          promptHtml = `<p class="q-prompt" id="listen-prompt" style="color:#64748b; font-size:15px;">先播放題目，再從下方選項作答。<button class="btn btn-outline btn-sm" style="margin-left:6px;" onclick="showListeningText('${escapeAttrJs(q.id)}')">顯示題目文字</button></p>`;
         }
       } else {
         promptHtml = `<p class="q-prompt">${escapeHtml(q.prompt)}</p>`;
@@ -3375,9 +3384,7 @@ listening 用 Part 2、3 個選項並附 optionsZh；reading 用 Part 6 或 Part
         } else if (chosen === idx) {
           classes.push('selected');
         }
-        const labelText = (q.category === 'listening' && !q.showOptions && !state.settings.silentMode && !reveal)
-          ? `選項 ${['A', 'B', 'C', 'D'][idx]}`
-          : escapeHtml(opt);
+        const labelText = escapeHtml(opt);
         return `<button class="${classes.join(' ')}" ${reveal ? 'disabled' : ''} onclick="answerQuestion('${escapeAttrJs(q.id)}', ${idx})">${labelText}</button>`;
       }).join('');
 
