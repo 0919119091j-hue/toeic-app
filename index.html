@@ -1,0 +1,3684 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="description" content="多益 700 分每日 20 題衝刺練習 App，支援進度追蹤、弱點分析、錯題本、智慧催促、題庫匯入與網路自動抓題。" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="多益700衝刺" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
+  <link rel="icon" type="image/png" href="./icon-192.png" />
+  <title>多益 700 分每日 20 題衝刺</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --navy: #0f172a;
+      --navy-2: #1e293b;
+      --teal: #0d9488;
+      --teal-light: #ccfbf1;
+      --teal-bright: #2dd4bf;
+      --amber: #f59e0b;
+      --amber-light: #fef3c7;
+      --rose: #e11d48;
+      --rose-light: #ffe4e6;
+      --indigo: #4f46e5;
+      --indigo-light: #e0e7ff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+      --radius: 18px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    .app-shell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px 16px calc(94px + var(--safe-bottom));
+    }
+
+    /* Top Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      background: var(--navy);
+      color: #fff;
+      border-radius: 20px;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.16);
+      margin-bottom: 16px;
+      position: sticky;
+      top: 10px;
+      z-index: 30;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; }
+
+    .brand-badge {
+      width: 42px; height: 42px; border-radius: 12px;
+      background: linear-gradient(135deg, #0d9488, #14b8a6);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 14px; color: #0f172a;
+      box-shadow: 0 4px 12px rgba(20, 184, 166, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand h1 { margin: 0; font-size: 16px; font-weight: 700; letter-spacing: 0.2px; }
+    .brand p { margin: 0; font-size: 12px; color: #94a3b8; }
+
+    .countdown-pill {
+      display: flex; flex-direction: column; align-items: flex-end;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 6px 12px; border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      white-space: nowrap;
+    }
+
+    .countdown-pill .label { font-size: 10px; color: #94a3b8; }
+    .countdown-pill .time {
+      font-size: 14px; font-weight: 700;
+      font-variant-numeric: tabular-nums; color: #5eead4;
+    }
+    .countdown-pill.urgent .time { color: #fda4af; animation: pulse 1.3s infinite; }
+
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+    /* Alert Banner */
+    .nudge-banner {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; padding: 12px 16px; border-radius: 16px;
+      margin-bottom: 16px; background: var(--amber-light);
+      border: 1px solid #fcd34d; color: #78350f; font-size: 13.5px;
+    }
+    .nudge-banner.danger { background: var(--rose-light); border-color: #fda4af; color: #881337; }
+    .nudge-banner.done { background: var(--teal-light); border-color: #5eead4; color: #115e59; }
+    .nudge-banner .msg { flex: 1; font-weight: 600; }
+
+    /* Bottom Navigation (5 compact tabs) */
+    .nav-bar {
+      position: fixed;
+      left: 10px; right: 10px;
+      bottom: calc(10px + var(--safe-bottom));
+      max-width: 940px; margin: 0 auto;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(12px);
+      border-radius: 20px; padding: 6px;
+      display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.25);
+      z-index: 40;
+    }
+
+    .nav-btn {
+      border: 0; background: transparent; color: #94a3b8;
+      padding: 8px 3px; border-radius: 14px;
+      font-size: 11px; font-weight: 600; cursor: pointer;
+      display: flex; flex-direction: column; align-items: center; gap: 3px;
+      transition: all 0.18s ease; white-space: nowrap;
+    }
+    .nav-btn .ico { font-size: 17px; line-height: 1; }
+    .nav-btn.active { background: rgba(45, 212, 191, 0.18); color: #5eead4; }
+
+    .badge-dot {
+      display: inline-block; min-width: 16px; height: 16px;
+      padding: 0 4px; border-radius: 99px;
+      background: var(--rose); color: #fff;
+      font-size: 9.5px; line-height: 16px; font-weight: 700; margin-left: 2px;
+    }
+
+    /* Views */
+    .view { display: none; animation: fadeUp 0.2s ease; }
+    .view.active { display: block; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cards & Grid */
+    .grid-2 { display: grid; grid-template-columns: 1fr; gap: 14px; margin-bottom: 14px; }
+    @media (min-width: 720px) {
+      .grid-2 { grid-template-columns: 1.15fr 1fr; }
+      .grid-stats { grid-template-columns: repeat(4, 1fr) !important; }
+    }
+    .grid-stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 14px; }
+
+    .card {
+      background: var(--surface); border-radius: var(--radius);
+      padding: 18px; border: 1px solid var(--border);
+      box-shadow: var(--shadow); margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 12px; font-size: 15.5px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .card-sub { font-size: 12px; color: var(--muted); font-weight: 500; }
+
+    /* Hero Score Card */
+    .hero-card {
+      background: linear-gradient(135deg, #0f172a 0%, #164e63 100%);
+      color: #fff; border: none;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; flex-wrap: wrap;
+    }
+    .score-num { font-size: 46px; font-weight: 800; line-height: 1; letter-spacing: -1px; color: #fff; }
+    .score-meta { margin-top: 8px; font-size: 13px; color: #cbd5e1; }
+    .score-meta strong { color: #fcd34d; }
+
+    .ring-wrap { position: relative; width: 124px; height: 124px; flex-shrink: 0; }
+    .ring-wrap svg { transform: rotate(-90deg); }
+    .ring-center {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+    }
+    .ring-center .big { font-size: 26px; font-weight: 800; line-height: 1; }
+    .ring-center .small { font-size: 11px; color: #99f6e4; margin-top: 3px; }
+
+    .stat-tile {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; box-shadow: var(--shadow);
+    }
+    .stat-tile .k { font-size: 12px; color: var(--muted); }
+    .stat-tile .v { font-size: 22px; font-weight: 800; margin-top: 4px; color: var(--navy); }
+    .stat-tile .hint { font-size: 11px; color: var(--teal); margin-top: 2px; font-weight: 600; }
+
+    /* Calendar 28 days */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+    .cal-day {
+      aspect-ratio: 1 / 1; border-radius: 10px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-size: 11px; color: var(--muted); font-weight: 600;
+    }
+    .cal-day.partial { background: var(--amber-light); border-color: #fcd34d; color: #92400e; }
+    .cal-day.full { background: #0d9488; border-color: #0d9488; color: #fff; }
+    .cal-day.today { outline: 2px solid var(--navy); outline-offset: 1px; }
+    .cal-day .cnt { font-size: 9px; opacity: 0.9; }
+
+    /* Weakness bars */
+    .bar-row { margin-bottom: 12px; }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-head { display: flex; justify-content: space-between; font-size: 13px; margin-bottom: 5px; font-weight: 600; }
+    .bar-track { height: 10px; background: #e2e8f0; border-radius: 99px; overflow: hidden; }
+    .bar-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #0d9488, #2dd4bf); transition: width 0.35s ease; }
+    .bar-fill.weak { background: linear-gradient(90deg, #e11d48, #fb7185); }
+    .bar-fill.mid { background: linear-gradient(90deg, #d97706, #fbbf24); }
+
+    /* Buttons */
+    .btn {
+      border: 0; border-radius: 12px; padding: 11px 16px;
+      font-size: 14px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-primary { background: var(--teal); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: #0f766e; }
+    .btn-dark { background: var(--navy); color: #fff; }
+    .btn-indigo { background: var(--indigo); color: #fff; }
+    .btn-amber { background: var(--amber); color: #0f172a; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .btn-sm { padding: 7px 12px; font-size: 12.5px; border-radius: 10px; }
+    .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    /* Quiz Styling */
+    .quiz-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tag {
+      display: inline-flex; align-items: center; white-space: nowrap;
+      padding: 4px 10px; border-radius: 99px;
+      font-size: 12px; font-weight: 700;
+      background: var(--indigo-light); color: var(--indigo);
+    }
+    .tag.listening { background: #e0f2fe; color: #0369a1; }
+    .tag.grammar { background: #ede9fe; color: #6d28d9; }
+    .tag.pos { background: #fef3c7; color: #b45309; }
+    .tag.vocab { background: #dcfce7; color: #15803d; }
+    .tag.reading { background: #ffe4e6; color: #be123c; }
+    .tag.src-custom { background: #ccfbf1; color: #0f766e; }
+
+    .progress-bar-wrap { height: 8px; background: #e2e8f0; border-radius: 99px; overflow: hidden; margin-bottom: 16px; }
+    .progress-bar-inner { height: 100%; background: linear-gradient(90deg, #0d9488, #4f46e5); transition: width 0.25s ease; }
+
+    .passage-box {
+      background: #f8fafc; border-left: 4px solid #0d9488;
+      padding: 14px; border-radius: 12px; font-size: 14px;
+      white-space: pre-line; margin-bottom: 14px; color: #1e293b;
+    }
+
+    .audio-box {
+      background: #f0f9ff; border: 1px solid #bae6fd;
+      border-radius: 14px; padding: 12px 14px; margin-bottom: 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+
+    .q-prompt { font-size: 17px; font-weight: 700; margin: 0 0 14px; color: var(--navy); line-height: 1.5; }
+    .opt-list { display: flex; flex-direction: column; gap: 9px; }
+
+    .opt-btn {
+      width: 100%; text-align: left; padding: 13px 15px; border-radius: 13px;
+      border: 1.5px solid var(--border); background: #fff; color: var(--text);
+      font-size: 14.5px; font-weight: 500; cursor: pointer;
+      transition: all 0.14s ease; line-height: 1.45;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--teal); background: #f0fdfa; }
+    .opt-btn.selected { border-color: var(--indigo); background: var(--indigo-light); color: #1e1b4b; font-weight: 700; }
+    .opt-btn.correct { border-color: #0d9488; background: #ccfbf1; color: #115e59; font-weight: 700; }
+    .opt-btn.wrong { border-color: #e11d48; background: #ffe4e6; color: #881337; font-weight: 700; }
+
+    .explain-box {
+      margin-top: 14px; padding: 14px; border-radius: 14px;
+      background: #f8fafc; border: 1px solid var(--border); font-size: 13.5px;
+    }
+    .explain-box .title { font-weight: 800; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+    .explain-box.ok { background: #f0fdfa; border-color: #5eead4; }
+    .explain-box.bad { background: #fff1f2; border-color: #fda4af; }
+
+    /* Mode pill toggle */
+    .seg-toggle { display: inline-flex; background: #e2e8f0; padding: 3px; border-radius: 11px; gap: 3px; }
+    .seg-toggle button {
+      border: 0; background: transparent; padding: 6px 11px; border-radius: 8px;
+      font-size: 12px; font-weight: 700; color: #475569; cursor: pointer;
+    }
+    .seg-toggle button.active { background: #fff; color: var(--navy); box-shadow: 0 2px 6px rgba(15,23,42,0.08); }
+
+    /* Mistakes item */
+    .mistake-item {
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 14px; margin-bottom: 10px; background: var(--surface-soft);
+    }
+    .mistake-item .q { font-weight: 700; font-size: 14.5px; margin: 6px 0; }
+    .mistake-item .ans { color: #0f766e; font-weight: 700; font-size: 13px; }
+    .mistake-item .exp { font-size: 13px; color: #334155; margin-top: 6px; }
+
+    /* Persona cards */
+    .persona-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .persona-card {
+      border: 2px solid var(--border); border-radius: 14px; padding: 12px;
+      cursor: pointer; background: #fff; transition: all 0.15s ease;
+    }
+    .persona-card.active { border-color: var(--teal); background: #f0fdfa; }
+    .persona-card .p-title { font-weight: 800; font-size: 14.5px; margin-bottom: 4px; }
+    .persona-card .p-desc { font-size: 12px; color: var(--muted); }
+
+    /* Form controls */
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    label.field { display: flex; flex-direction: column; gap: 5px; font-size: 12.5px; font-weight: 700; color: var(--navy-2); }
+    label.field input, label.field select, textarea.code-box {
+      padding: 9px 11px; border-radius: 10px; border: 1.5px solid var(--border);
+      font-size: 13.5px; background: #fff; color: var(--text); font-family: inherit;
+    }
+    textarea.code-box {
+      width: 100%; min-height: 118px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px; line-height: 1.45; resize: vertical;
+    }
+
+    .switch-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      padding: 10px 0; border-bottom: 1px dashed var(--border); font-size: 14px;
+    }
+    .switch-row:last-child { border-bottom: 0; }
+
+    /* Feed List */
+    .feed-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: var(--surface-soft); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 12px; margin-bottom: 8px; font-size: 13px;
+    }
+    .feed-item .url {
+      flex: 1; word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px; color: #0f172a;
+    }
+
+    .sync-status {
+      background: #f0f9ff; border: 1px solid #bae6fd; color: #0c4a6e;
+      border-radius: 12px; padding: 10px 12px; font-size: 12.5px; margin-bottom: 12px;
+      white-space: pre-line;
+    }
+    .sync-status.ok { background: #f0fdfa; border-color: #99f6e4; color: #115e59; }
+    .sync-status.warn { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    .sync-status.err { background: #fff1f2; border-color: #fda4af; color: #881337; }
+
+    .hint-box {
+      background: #fffbeb; border: 1px solid #fcd34d; color: #78350f;
+      border-radius: 12px; padding: 9px 12px; font-size: 14px; margin-bottom: 14px;
+    }
+    .src-line { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .src-line a { color: #0f766e; }
+    .check-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .check-row label { display: inline-flex; align-items: center; gap: 6px; padding: 8px 12px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .check-row input { width: 16px; height: 16px; accent-color: var(--teal); }
+    .btn:focus-visible, .opt-btn:focus-visible, .nav-btn:focus-visible { outline: 3px solid var(--indigo); outline-offset: 2px; }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+    .cat-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .cat-pill {
+      padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700;
+      background: var(--surface-soft); border: 1px solid var(--border); color: var(--navy-2);
+    }
+
+    .warn-note {
+      background: #fffbeb; border-left: 4px solid #f59e0b;
+      padding: 10px 12px; border-radius: 10px; font-size: 12.5px; color: #78350f;
+      margin-bottom: 12px;
+    }
+
+    .inline-add { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+    .inline-add input {
+      flex: 1; min-width: 200px;
+      padding: 9px 11px; border-radius: 10px; border: 1.5px solid var(--border); font-size: 13px;
+    }
+
+    /* Modal & Toast */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 100;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: #fff; max-width: 420px; width: 100%;
+      border-radius: 22px; padding: 24px; text-align: center;
+      box-shadow: 0 24px 50px rgba(15, 23, 42, 0.35); animation: fadeUp 0.2s ease;
+    }
+    .modal-card .emoji { font-size: 46px; line-height: 1; margin-bottom: 10px; }
+    .modal-card h3 { margin: 0 0 8px; font-size: 19px; color: var(--navy); }
+    .modal-card p { margin: 0 0 18px; color: #334155; font-size: 14.5px; }
+
+    .toast {
+      position: fixed; top: 16px; left: 50%;
+      transform: translateX(-50%) translateY(-120px);
+      background: var(--navy); color: #fff;
+      padding: 11px 18px; border-radius: 99px;
+      font-size: 13.5px; font-weight: 600;
+      box-shadow: 0 12px 26px rgba(15, 23, 42, 0.28);
+      z-index: 120; transition: transform 0.25s ease;
+      width: max-content; max-width: 92vw; text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .empty-state { text-align: center; padding: 36px 16px; color: var(--muted); }
+    .summary-list-item { border-bottom: 1px solid var(--border); padding: 10px 0; font-size: 13.5px; }
+    .summary-list-item:last-child { border-bottom: 0; }
+    .muted { color: var(--muted); }
+    .small-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .pwa-box {
+      background: #f0fdfa; border: 1px solid #99f6e4;
+      border-radius: 14px; padding: 14px; margin-bottom: 12px; font-size: 13.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast"></div>
+
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-badge">700</div>
+        <div>
+          <h1>多益 700 分每日衝刺</h1>
+          <p id="header-sub">每日 20 題・智慧進度追蹤</p>
+        </div>
+      </div>
+      <div class="countdown-pill" id="countdown-pill">
+        <span class="label">距離今日截止</span>
+        <span class="time" id="countdown-text">--:--:--</span>
+      </div>
+    </header>
+
+    <div class="nudge-banner" id="nudge-banner">
+      <div class="msg" id="nudge-msg">載入中...</div>
+      <button class="btn btn-dark btn-sm" onclick="switchTab('quiz')">立即作答</button>
+    </div>
+
+    <!-- VIEW 1: DASHBOARD -->
+    <section class="view active" id="view-dashboard">
+      <div class="card hero-card">
+        <div style="flex:1; min-width: 200px;">
+          <div style="font-size:12px; color:#99f6e4; font-weight:700; letter-spacing:0.6px;">練習推估分數（非官方換算）</div>
+          <div style="display:flex; align-items:baseline; gap:10px; margin-top:4px;">
+            <span class="score-num" id="est-score">--</span>
+            <span style="font-size:15px; color:#cbd5e1;">/ <span id="goal-score-label">700</span> 目標</span>
+          </div>
+          <div class="score-meta" id="score-gap-text">先完成幾題練習，系統將立即計算您的分數落點。</div>
+          <div class="btn-group" style="margin-top:14px;">
+            <button class="btn btn-amber" onclick="switchTab('quiz')">開始今日 20 題</button>
+            <button class="btn btn-outline" style="background:rgba(255,255,255,0.12); color:#fff; border-color:rgba(255,255,255,0.22);" onclick="startUnseenPractice()">練習未做新題</button>
+          </div>
+        </div>
+        <div class="ring-wrap">
+          <svg width="124" height="124" viewBox="0 0 124 124">
+            <circle cx="62" cy="62" r="52" stroke="rgba(255,255,255,0.18)" stroke-width="11" fill="none"/>
+            <circle id="today-ring" cx="62" cy="62" r="52" stroke="#2dd4bf" stroke-width="11" fill="none"
+              stroke-linecap="round" stroke-dasharray="326.73" stroke-dashoffset="326.73" />
+          </svg>
+          <div class="ring-center">
+            <span class="big" id="ring-count">0/20</span>
+            <span class="small">今日完成</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid-stats">
+        <div class="stat-tile">
+          <div class="k">連續打卡</div>
+          <div class="v"><span id="stat-streak">0</span> 天</div>
+          <div class="hint" id="stat-streak-hint">今天啟動連續紀錄</div>
+        </div>
+        <div class="stat-tile">
+          <div class="k">目前題庫 / 未做新題</div>
+          <div class="v"><span id="stat-pool-total">65</span> / <span id="stat-unseen" style="color:var(--teal);">65</span></div>
+          <div class="hint" id="stat-pool-hint">可匯入與自動抓題</div>
+        </div>
+        <div class="stat-tile">
+          <div class="k">累積作答 / 正確率</div>
+          <div class="v"><span id="stat-total">0</span> 題</div>
+          <div class="hint">正確率 <span id="stat-acc">0</span>%（目標 72%+）</div>
+        </div>
+        <div class="stat-tile">
+          <div class="k">待複習錯題</div>
+          <div class="v"><span id="stat-mistakes">0</span> 題</div>
+          <div class="hint" id="stat-due" style="color:var(--rose);">今日到期 0 題</div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>
+            近 28 天打卡月曆
+            <span class="card-sub">綠：達標｜黃：進行中</span>
+          </h2>
+          <div class="cal-grid" id="calendar-grid"></div>
+        </div>
+
+        <div class="card">
+          <h2>
+            五大能力弱點分析
+            <span class="card-sub" id="weakest-label">尚無作答</span>
+          </h2>
+          <div id="weakness-bars"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: QUIZ -->
+    <section class="view" id="view-quiz">
+      <div class="card">
+        <div class="quiz-meta">
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <span class="tag" id="quiz-session-label">今日題組</span>
+            <span class="tag" id="quiz-cat-tag">Part 5</span>
+            <span class="tag src-custom" id="quiz-src-tag" style="display:none;">擴充題</span>
+            <span class="card-sub" id="quiz-progress-label">第 1 / 20 題</span>
+          </div>
+          <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+            <div class="seg-toggle">
+              <button id="mode-instant" class="active" onclick="setQuizMode('instant')">即時詳解</button>
+              <button id="mode-exam" onclick="setQuizMode('exam')">模擬測驗</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-inner" id="quiz-progress-bar" style="width:5%;"></div>
+        </div>
+
+        <div id="quiz-body"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: QUESTION BANK (IMPORT & AUTO FETCH) -->
+    <section class="view" id="view-bank">
+      <div class="card">
+        <h2>
+          題庫總覽
+          <span class="card-sub" id="bank-summary-label">內建 65 題 + 擴充 0 題</span>
+        </h2>
+        <div class="cat-pills" id="bank-cat-pills"></div>
+        <div class="sync-status" id="global-sync-status">尚未執行網路同步。</div>
+        <div class="btn-group">
+          <button class="btn btn-primary btn-sm" onclick="startUnseenPractice()">🎲 立即練未做新題</button>
+          <button class="btn btn-amber btn-sm" onclick="refreshDailyWithNewBank()">🔄 用最新題庫重抽今日題組</button>
+        </div>
+      </div>
+
+      <!-- 網路抓題引擎 -->
+      <div class="card">
+        <h2>
+          ① 網路抓題出題
+          <span class="card-sub">免金鑰・免費・可重複抓</span>
+        </h2>
+        <p class="small-note" style="margin-top:0; margin-bottom:10px;">
+          從開放授權的 Tatoeba 例句庫與 Simple English Wikipedia 抓真實英文，自動挖空、配干擾選項並附中文詳解。每題都標出處；看到不合理的題目，作答後按「刪除這題」就不會再出現。
+        </p>
+        <div class="check-row" id="web-cats">
+          <label><input type="checkbox" value="vocab" onchange="saveWebConfig()" />字彙</label>
+          <label><input type="checkbox" value="grammar" onchange="saveWebConfig()" />文法</label>
+          <label><input type="checkbox" value="pos" onchange="saveWebConfig()" />詞性</label>
+          <label><input type="checkbox" value="listening" onchange="saveWebConfig()" />聽句辨義</label>
+          <label><input type="checkbox" value="reading" onchange="saveWebConfig()" />短文填空</label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            這次抓幾題
+            <select id="web-count" onchange="saveWebConfig()">
+              <option value="10">10 題</option>
+              <option value="20">20 題</option>
+              <option value="40">40 題</option>
+              <option value="80">80 題（較久）</option>
+            </select>
+          </label>
+          <label class="field">
+            未做新題少於幾題時自動補
+            <select id="web-threshold" onchange="saveWebConfig()">
+              <option value="0">不自動補題</option>
+              <option value="20">20 題</option>
+              <option value="40">40 題</option>
+              <option value="60">60 題</option>
+            </select>
+          </label>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="btn-web-crawl" onclick="crawlWeb(true)">開始抓題</button>
+          <button class="btn btn-outline" id="btn-web-stop" style="display:none;" onclick="stopCrawl()">停止</button>
+        </div>
+        <div class="sync-status" id="web-result-box" style="margin-top:10px; margin-bottom:0; display:none;" aria-live="polite"></div>
+      </div>
+
+      <!-- A. Auto Remote Feed Sync -->
+      <div class="card">
+        <h2>
+          ② 訂閱題庫網址
+          <span class="card-sub">免金鑰・支援離線快取</span>
+        </h2>
+        <p class="small-note" style="margin-top:0; margin-bottom:10px;">
+          App 打開時會自動從以下公開 JSON 網址抓取最新題目、自動去重並合併至本機。預設已連接同網站的 <code>./questions.json</code>（隨附擴充包，部署後自動抓入）。日後也可把自己的題庫放到 GitHub Gist / GitHub Raw 或 Cloudflare Pages，把網址加進下方清單即可自動更新；直接貼 GitHub 網頁網址也可以，會自動轉成 Raw。
+        </p>
+
+        <div class="switch-row">
+          <span>🔄 啟動 App 時自動檢查並抓題</span>
+          <input type="checkbox" id="feed-auto-enabled" checked onchange="saveFeedSettings()" style="width:18px;height:18px;" />
+        </div>
+        <div class="form-row" style="margin-top:10px;">
+          <label class="field">
+            自動檢查頻率
+            <select id="feed-interval" onchange="saveFeedSettings()">
+              <option value="always">每次開啟都檢查</option>
+              <option value="6h">每 6 小時檢查一次</option>
+              <option value="24h">每天檢查一次</option>
+            </select>
+          </label>
+        </div>
+
+        <div style="font-size:12.5px; font-weight:700; margin-bottom:6px;">已設定的題庫來源網址</div>
+        <div id="feed-list"></div>
+
+        <div class="inline-add" style="margin-top:8px;">
+          <input type="text" id="new-feed-url" placeholder="貼上 HTTPS JSON 題庫網址（如 https://gist.githubusercontent.com/.../raw/questions.json）" />
+          <button class="btn btn-dark btn-sm" onclick="addFeedUrl()">＋ 新增來源</button>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary btn-sm" id="btn-sync-now" onclick="syncAllFeeds(true)">🌐 立即抓取全部來源</button>
+          <button class="btn btn-outline btn-sm" onclick="restoreDefaultFeed()">恢復預設 ./questions.json</button>
+        </div>
+      </div>
+
+      <!-- B. Manual Import (File + Paste) -->
+      <div class="card">
+        <h2>
+          ③ 貼上題目匯入（純文字／JSON／檔案）
+          <span class="card-sub">支援自動去重與格式檢查</span>
+        </h2>
+        <div class="btn-group" style="margin-bottom:12px;">
+          <label class="btn btn-indigo btn-sm" style="cursor:pointer;">
+            📂 上傳 .json／.txt 題庫檔
+            <input type="file" accept=".json,.txt,application/json,text/plain" style="display:none;" onchange="handleQuestionFileImport(event)" />
+          </label>
+          <button class="btn btn-outline btn-sm" onclick="downloadTemplateJson()">⬇️ 下載範例範本</button>
+          <button class="btn btn-outline btn-sm" onclick="exportCustomBank()">📤 匯出擴充題庫</button>
+          <button class="btn btn-outline btn-sm" onclick="copyAiPrompt()">📋 複製 AI 出題提示詞</button>
+        </div>
+
+        <label class="field" style="margin-bottom:8px;">
+          貼上題目：可直接貼從網頁、講義複製的純文字，或 JSON
+          <textarea class="code-box" id="paste-json-input" placeholder='1. The report ____ by Friday.
+(A) finish (B) finished (C) must be finished (D) finishing
+答案：C
+解析：（可省略）
+
+答案也可以集中寫在最後：
+解答
+1. C  2. A'></textarea>
+        </label>
+        <div class="btn-group">
+          <button class="btn btn-primary btn-sm" onclick="handlePasteImport()">✓ 驗證並匯入題目</button>
+          <button class="btn btn-outline btn-sm" onclick="document.getElementById('paste-json-input').value=''">清空輸入框</button>
+          <button class="btn btn-rose btn-sm" onclick="clearCustomQuestions()">清除已匯入／抓取題庫</button>
+        </div>
+        <div class="sync-status" id="import-result-box" style="margin-top:10px; display:none;"></div>
+      </div>
+
+      <!-- C. Optional AI API Generator -->
+      <div class="card">
+        <h2>
+          ④ 進階：AI API 出題
+          <span class="card-sub">選用・需自備 API 金鑰</span>
+        </h2>
+        <div class="warn-note">
+          ⚠️ <strong>安全與費用提醒：</strong>純靜態網頁直接呼叫 AI API 時，金鑰僅儲存在你的手機瀏覽器（<code>localStorage</code>），且會消耗你自己的帳號額度；請勿在共用裝置填入正式金鑰。部分服務商會因瀏覽器 CORS 安全機制擋下網頁直連，若遇到連線錯誤，請改用上方「① 網路抓題出題」或「③ 貼上題目匯入」。
+        </div>
+
+        <div class="form-row">
+          <label class="field">
+            API Endpoint（OpenAI 相容格式）
+            <input type="text" id="ai-endpoint" placeholder="https://api.example.com/v1/chat/completions" onchange="saveAiConfig()" />
+          </label>
+          <label class="field">
+            模型名稱（Model ID）
+            <input type="text" id="ai-model" placeholder="填入你服務商支援的模型名稱" onchange="saveAiConfig()" />
+          </label>
+          <label class="field">
+            API Key（僅存本機）
+            <input type="password" id="ai-key" placeholder="sk-..." onchange="saveAiConfig()" />
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="field">
+            一次生成題數
+            <select id="ai-count" onchange="saveAiConfig()">
+              <option value="5">5 題（快速測試）</option>
+              <option value="10" selected>10 題</option>
+              <option value="20">20 題（一整回）</option>
+            </select>
+          </label>
+          <label class="field">
+            聚焦題型
+            <select id="ai-cat" onchange="saveAiConfig()">
+              <option value="mixed">綜合五大題型</option>
+              <option value="listening">Part 2 聽力應答</option>
+              <option value="grammar">Part 5 文法結構</option>
+              <option value="pos">Part 5 詞性變化</option>
+              <option value="vocab">Part 5 核心字彙</option>
+              <option value="reading">Part 6/7 商業閱讀</option>
+            </select>
+          </label>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-indigo btn-sm" id="btn-ai-gen" onclick="generateViaAiApi()">✨ 立即連網生成新題</button>
+          <button class="btn btn-outline btn-sm" onclick="toggleAiKeyVisibility()">顯示/隱藏金鑰</button>
+          <button class="btn btn-outline btn-sm" onclick="clearAiKey()">清除金鑰</button>
+        </div>
+        <div class="sync-status" id="ai-result-box" style="margin-top:10px; display:none;"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 4: MISTAKES -->
+    <section class="view" id="view-mistakes">
+      <div class="card">
+        <h2>
+          錯題本複習
+          <span class="card-sub" id="mistake-count-label">0 題待複習</span>
+        </h2>
+        <div class="btn-group" style="margin-bottom:14px;">
+          <button class="btn btn-rose btn-sm" id="btn-retry-mistakes" onclick="startMistakeQuiz()">重練錯題</button>
+          <button class="btn btn-outline btn-sm" onclick="clearMasteredPrompt()">清空錯題本</button>
+        </div>
+        <p class="small-note" style="margin:0 0 12px;">答錯的題目會在 1、3、7 天後自動排回每日題組，隔日答對累積 3 次才移出。</p>
+        <div id="mistakes-list"></div>
+      </div>
+    </section>
+
+    <!-- VIEW 5: SETTINGS & NUDGE -->
+    <section class="view" id="view-settings">
+      <div class="card">
+        <h2>智慧催促與教練人格</h2>
+        <div class="persona-grid" id="persona-grid">
+          <div class="persona-card" data-persona="gentle" onclick="setPersona('gentle')">
+            <div class="p-title">🌱 溫柔鼓勵</div>
+            <div class="p-desc">正向陪伴、減壓鼓勵，適合容易焦慮或需要穩定節奏的考生。</div>
+          </div>
+          <div class="persona-card" data-persona="spartan" onclick="setPersona('spartan')">
+            <div class="p-title">⚔️ 嚴格斯巴達</div>
+            <div class="p-desc">直接點破藉口、緊盯倒數與弱點，專治拖延症。</div>
+          </div>
+          <div class="persona-card" data-persona="dramatic" onclick="setPersona('dramatic')">
+            <div class="p-title">🥺 幽默情勒</div>
+            <div class="p-desc">用戲劇化口吻哭求你別放生 700 分目標，輕鬆有記憶點。</div>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <label class="field">
+            目標分數（預設 700）
+            <input type="number" id="set-goal" min="400" max="990" step="10" value="700" onchange="saveSettings()" />
+          </label>
+          <label class="field">
+            每日目標題數
+            <input type="number" id="set-daily-target" min="5" max="40" step="5" value="20" onchange="saveSettings()" />
+          </label>
+          <label class="field">
+            每日提醒截止時間
+            <input type="time" id="set-deadline" value="22:00" onchange="saveSettings()" />
+          </label>
+          <label class="field">
+            聽力朗讀速度
+            <select id="set-rate" onchange="saveSettings()">
+              <option value="0.85">0.85x 慢速清晰</option>
+              <option value="1" selected>1.0x 標準語速</option>
+              <option value="1.15">1.15x 挑戰加速</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="switch-row">
+          <span>🔇 靜音純閱讀模式（聽力題顯示文字，方便通勤無耳機）</span>
+          <input type="checkbox" id="set-silent" onchange="saveSettings()" style="width:18px;height:18px;" />
+        </div>
+        <div class="switch-row">
+          <span>🔔 啟用提醒音效（Web Audio 提示音）</span>
+          <input type="checkbox" id="set-sound" checked onchange="saveSettings()" style="width:18px;height:18px;" />
+        </div>
+
+        <div class="btn-group" style="margin-top:14px;">
+          <button class="btn btn-primary btn-sm" onclick="testNudgeNotification()">立即測試催促通知</button>
+          <button class="btn btn-amber btn-sm" onclick="openOverdueModal()">模擬逾期催促彈窗</button>
+          <button class="btn btn-outline btn-sm" onclick="requestNotifyPermission()">開啟瀏覽器通知權限</button>
+        </div>
+        <p class="small-note">提示：純網頁關閉背景後受手機系統省電限制無法常駐，建議搭配「iPhone 捷徑自動化」或「Android 鬧鐘／模式」每日定時打開本網址，即可準時督促。</p>
+      </div>
+
+      <div class="card">
+        <h2>安裝成主畫面 App（PWA）與完整備份</h2>
+        <div class="pwa-box" id="pwa-status-box">
+          偵測到網頁模式。部署到 HTTPS 固定網址（如 Netlify Drop / Cloudflare Pages / GitHub Pages）後，可加入主畫面全螢幕執行、離線作答並自動從網路同步題庫。
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-dark btn-sm" id="btn-install-pwa" style="display:none;" onclick="installPWA()">📲 安裝到主畫面</button>
+          <button class="btn btn-outline btn-sm" onclick="exportProgress()">匯出進度＋題庫備份 (.json)</button>
+          <label class="btn btn-outline btn-sm" style="cursor:pointer;">
+            匯入備份檔
+            <input type="file" accept="application/json" style="display:none;" onchange="importProgress(event)" />
+          </label>
+          <button class="btn btn-outline btn-sm" onclick="resetSeenHistory()">重設「已做過題目」標記</button>
+          <button class="btn btn-rose btn-sm" onclick="resetAllData()">重置所有紀錄</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="nav-bar">
+    <button class="nav-btn active" data-tab="dashboard" onclick="switchTab('dashboard')">
+      <span class="ico">📊</span><span>儀表板</span>
+    </button>
+    <button class="nav-btn" data-tab="quiz" onclick="switchTab('quiz')">
+      <span class="ico">✍️</span><span>每日20題</span>
+    </button>
+    <button class="nav-btn" data-tab="bank" onclick="switchTab('bank')">
+      <span class="ico">📚</span><span>題庫</span>
+    </button>
+    <button class="nav-btn" data-tab="mistakes" onclick="switchTab('mistakes')">
+      <span class="ico">📕</span><span>錯題本<span class="badge-dot" id="nav-mistake-badge" style="display:none;">0</span></span>
+    </button>
+    <button class="nav-btn" data-tab="settings" onclick="switchTab('settings')">
+      <span class="ico">⏰</span><span>設定</span>
+    </button>
+  </nav>
+
+  <!-- Overdue Nudge Modal -->
+  <div class="modal-backdrop" id="nudge-modal">
+    <div class="modal-card">
+      <div class="emoji" id="modal-emoji">⏰</div>
+      <h3 id="modal-title">今天還沒完成 20 題！</h3>
+      <p id="modal-body"></p>
+      <div class="btn-group" style="justify-content:center;">
+        <button class="btn btn-primary" onclick="closeNudgeModal(); switchTab('quiz');">現在立刻開始</button>
+        <button class="btn btn-outline" onclick="closeNudgeModal()">晚點再說</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./web-engine.js"></script>
+  <script>
+    // =====================================================
+    // Built-in TOEIC 700 Question Bank (65 baseline items)
+    // =====================================================
+    const QUESTION_BANK = [
+  {
+    "id": "L01",
+    "part": "Part 2",
+    "category": "listening",
+    "prompt": "Where should I put the shipment invoice from Apex Logistics?",
+    "options": [
+      "A. In the top drawer of Ms. Lin's desk.",
+      "B. By five o'clock tomorrow afternoon.",
+      "C. Yes, the delivery was delayed."
+    ],
+    "answer": 0,
+    "zh": "我應該把 Apex 物流寄來的貨運發票放在哪裡？",
+    "optionsZh": [
+      "A. 放在林小姐書桌最上面的抽屜裡。",
+      "B. 在明天下午五點前。",
+      "C. 是的，配送延誤了。"
+    ],
+    "explanation": "題目以 Where 詢問地點，正確回應應提供位置（In the top drawer）。B 回答時間（When），C 用 Yes 回答 Wh- 問句皆為典型干擾選項。"
+  },
+  {
+    "id": "L02",
+    "part": "Part 2",
+    "category": "listening",
+    "prompt": "When does the quarterly budget review meeting begin?",
+    "options": [
+      "A. In Conference Room B.",
+      "B. Right after lunch at 1:30.",
+      "C. About twelve department heads."
+    ],
+    "answer": 1,
+    "zh": "季度預算審查會議什麼時候開始？",
+    "optionsZh": [
+      "A. 在 B 會議室。",
+      "B. 就在午餐後的一點半。",
+      "C. 大約十二位部門主管。"
+    ],
+    "explanation": "When 詢問時間，B 的「Right after lunch at 1:30」直接回應會議開始時間。A 回答地點，C 回答人數。"
+  },
+  {
+    "id": "L03",
+    "part": "Part 2",
+    "category": "listening",
+    "prompt": "Didn't you receive the revised contract by e-mail this morning?",
+    "options": [
+      "A. No, I haven't checked my inbox yet.",
+      "B. It costs three thousand dollars.",
+      "C. At the downtown branch office."
+    ],
+    "answer": 0,
+    "zh": "你今天早上沒收到電子郵件寄來的修訂合約嗎？",
+    "optionsZh": [
+      "A. 沒有，我還沒檢查收件匣。",
+      "B. 費用是三千美元。",
+      "C. 在市中心分公司。"
+    ],
+    "explanation": "否定疑問句應依事實回答：沒收到就用 No。A 表示「沒有，還沒看信箱」，語意完全吻合。"
+  },
+  {
+    "id": "L04",
+    "part": "Part 2",
+    "category": "listening",
+    "prompt": "Who is responsible for updating the client database?",
+    "options": [
+      "A. Every Friday morning.",
+      "B. Daniel in the IT department.",
+      "C. Yes, it's up to date."
+    ],
+    "answer": 1,
+    "zh": "誰負責更新客戶資料庫？",
+    "optionsZh": [
+      "A. 每週五早上。",
+      "B. 資訊部門的丹尼爾。",
+      "C. 是的，已經是最新的了。"
+    ],
+    "explanation": "Who 詢問人選，B 點出負責人員及部門（Daniel in the IT department）。A 回答頻率，C 誤用 Yes。"
+  },
+  {
+    "id": "L05",
+    "part": "Part 2",
+    "category": "listening",
+    "prompt": "Why was the product launch postponed until next month?",
+    "options": [
+      "A. Our supplier ran out of packaging materials.",
+      "B. Next Tuesday at ten o'clock.",
+      "C. On the third floor."
+    ],
+    "answer": 0,
+    "zh": "為什麼產品發表會延期到下個月？",
+    "optionsZh": [
+      "A. 我們的供應商包裝材料用完了。",
+      "B. 下週二十點。",
+      "C. 在三樓。"
+    ],
+    "explanation": "Why 詢問原因，A 說明「供應商包裝材料缺貨」是直接原因（多益常不加 Because 而直接陳述事實）。"
+  },
+  {
+    "id": "L06",
+    "part": "Part 2",
+    "category": "listening",
+    "prompt": "Would you prefer to meet in person or hold a video conference?",
+    "options": [
+      "A. Yes, I'd love to meet.",
+      "B. Let's do a video call to save travel time.",
+      "C. The conference room is booked."
+    ],
+    "answer": 1,
+    "zh": "你比較希望親自見面，還是開視訊會議？",
+    "optionsZh": [
+      "A. 是的，我很樂意見面。",
+      "B. 我們開視訊吧，可以省通勤時間。",
+      "C. 會議室已被預訂。"
+    ],
+    "explanation": "選擇問句（A or B）不可用 Yes/No 回答，B 直接選定 video call 並補充理由，符合多益高分題邏輯。"
+  },
+  {
+    "id": "L07",
+    "part": "Part 2",
+    "category": "listening",
+    "prompt": "How long will the software maintenance take?",
+    "options": [
+      "A. At least two hours, according to tech support.",
+      "B. About five miles from here.",
+      "C. I'm taking the train."
+    ],
+    "answer": 0,
+    "zh": "軟體維護大約需要多久？",
+    "optionsZh": [
+      "A. 根據技術支援說法，至少要兩小時。",
+      "B. 距離這裡約五英里。",
+      "C. 我要搭火車。"
+    ],
+    "explanation": "How long 詢問持續時間，A 回覆「At least two hours」。B 回答距離（How far），C 用 take 同字干擾。"
+  },
+  {
+    "id": "L08",
+    "part": "Part 2",
+    "category": "listening",
+    "prompt": "Could you help me carry these brochures to the auditorium?",
+    "options": [
+      "A. The brochure is printed in color.",
+      "B. Sure, let me grab my badge first.",
+      "C. Yesterday afternoon."
+    ],
+    "answer": 1,
+    "zh": "你能幫我把這些宣傳冊搬去大禮堂嗎？",
+    "optionsZh": [
+      "A. 宣傳冊是彩色印刷的。",
+      "B. 當然，我先拿一下我的識別證。",
+      "C. 昨天下午。"
+    ],
+    "explanation": "Could you...? 是禮貌請求，B 以「Sure...」答應協助並自然銜接後續動作。A 為同字干擾（brochure）。"
+  },
+  {
+    "id": "L09",
+    "part": "Part 2",
+    "category": "listening",
+    "prompt": "The printer on the fourth floor is out of toner again.",
+    "options": [
+      "A. You can use the one near the break room.",
+      "B. I printed twenty copies last night.",
+      "C. It's on the fifth page."
+    ],
+    "answer": 0,
+    "zh": "四樓的印表機又沒碳粉了。",
+    "optionsZh": [
+      "A. 你可以用休息室旁邊那台。",
+      "B. 我昨晚印了二十份。",
+      "C. 它在第五頁。"
+    ],
+    "explanation": "陳述句題型考驗問題解決能力。對方反映沒碳粉，A 提供替代方案「用休息室旁那台」，最符合職場回應。"
+  },
+  {
+    "id": "L10",
+    "part": "Part 2",
+    "category": "listening",
+    "prompt": "Do we have enough seating for all fifty seminar attendees?",
+    "options": [
+      "A. The seminar is about tax policy.",
+      "B. We should request extra chairs from facilities.",
+      "C. No, I haven't sat down."
+    ],
+    "answer": 1,
+    "zh": "我們有足夠的座位給所有五十位研討會參加者嗎？",
+    "optionsZh": [
+      "A. 研討會主題是稅務政策。",
+      "B. 我們應該向總務部門多要幾張椅子。",
+      "C. 不，我還沒坐下。"
+    ],
+    "explanation": "這題屬於間接回應（indirect answer）：沒有直說 No，但 B 提議「多要椅子」暗示目前座位不足。"
+  },
+  {
+    "id": "L11",
+    "part": "Part 2",
+    "category": "listening",
+    "prompt": "How often are safety inspections conducted in the warehouse?",
+    "options": [
+      "A. Because of new regulations.",
+      "B. By a certified engineer.",
+      "C. Once every quarter."
+    ],
+    "answer": 2,
+    "zh": "倉庫的安全檢查多久進行一次？",
+    "optionsZh": [
+      "A. 因為新法規。",
+      "B. 由認證工程師執行。",
+      "C. 每季一次。"
+    ],
+    "explanation": "How often 詢問頻率，C「Once every quarter（每季一次）」精準對應。A 回答原因，B 回答執行者。"
+  },
+  {
+    "id": "L12",
+    "part": "Part 2",
+    "category": "listening",
+    "prompt": "Ms. Kato has already approved the travel reimbursement, hasn't she?",
+    "options": [
+      "A. A round-trip ticket to Osaka.",
+      "B. She's reviewing the receipts right now.",
+      "C. Around two hundred dollars."
+    ],
+    "answer": 1,
+    "zh": "加藤小姐已經核准出差報銷了，對吧？",
+    "optionsZh": [
+      "A. 一張去大阪的來回機票。",
+      "B. 她現在正在審核收據。",
+      "C. 大約兩百美元。"
+    ],
+    "explanation": "附加問句（hasn't she?）常用間接回應。B 指出「正在審核收據」，暗示尚未核准完成。"
+  },
+  {
+    "id": "L13",
+    "part": "Part 2",
+    "category": "listening",
+    "prompt": "Which supplier offered the lowest quote for the steel frames?",
+    "options": [
+      "A. They arrived in great condition.",
+      "B. For the upcoming renovation.",
+      "C. I left the comparison chart on your desk."
+    ],
+    "answer": 2,
+    "zh": "哪一家供應商對鋼框開出了最低報價？",
+    "optionsZh": [
+      "A. 它們送達時狀況很好。",
+      "B. 為了即將到來的翻修工程。",
+      "C. 我把比較表放在你桌上了。"
+    ],
+    "explanation": "多益 700 分常考「指引去查資料」的間接答法。C 沒直接報廠商名，但引導對方去看桌上的比較表。"
+  },
+  {
+    "id": "L14",
+    "part": "Part 2",
+    "category": "listening",
+    "prompt": "Should I send out the press release before noon?",
+    "options": [
+      "A. Press the green button.",
+      "B. Wait until the director finishes her edits.",
+      "C. It's a weekly newsletter."
+    ],
+    "answer": 1,
+    "zh": "我應該在中午前發出新聞稿嗎？",
+    "optionsZh": [
+      "A. 按下綠色按鈕。",
+      "B. 等總監完成修改再發。",
+      "C. 那是一份每週電子報。"
+    ],
+    "explanation": "Should I...? 詢問指示，B 給出明確行動指令（等總監改完）。A 利用 press 一詞做同音異義干擾。"
+  },
+  {
+    "id": "L15",
+    "part": "Part 2",
+    "category": "listening",
+    "prompt": "I heard the regional sales office is moving to Taichung.",
+    "options": [
+      "A. He bought the tickets online.",
+      "B. Sales went up last quarter.",
+      "C. Actually, they decided to stay in Kaohsiung."
+    ],
+    "answer": 2,
+    "zh": "我聽說區域業務辦公室要搬到台中了。",
+    "optionsZh": [
+      "A. 他在網路上買了票。",
+      "B. 上季銷售額上升了。",
+      "C. 其實，他們決定留在高雄。"
+    ],
+    "explanation": "C 以 Actually 更正對方聽到的傳聞，語氣自然且完全對應搬遷話題。B 為 sales 同字干擾。"
+  },
+  {
+    "id": "G01",
+    "part": "Part 5",
+    "category": "grammar",
+    "prompt": "All expense reports must be submitted ______ Friday at 5:00 P.M. to be processed in this pay cycle.",
+    "options": [
+      "A. until",
+      "B. by",
+      "C. since",
+      "D. during"
+    ],
+    "answer": 1,
+    "zh": "所有費用報銷單必須在週五下午五點前提交，才能在本期薪資週期處理。",
+    "explanation": "表達「在某個截止時間之前（完成單次動作）」必須使用 by。until 用於持續性的動作或狀態直到某時間點；since 表自從；during 後接時段名詞。"
+  },
+  {
+    "id": "G02",
+    "part": "Part 5",
+    "category": "grammar",
+    "prompt": "______ the severe typhoon warning, all outdoor promotional events have been canceled.",
+    "options": [
+      "A. Because",
+      "B. Although",
+      "C. Even though",
+      "D. Due to"
+    ],
+    "answer": 3,
+    "zh": "由於嚴重的颱風警報，所有戶外促銷活動均已取消。",
+    "explanation": "空格後是名詞片語「the severe typhoon warning」，須接介系詞 Due to（因為）。Because、Although、Even though 皆為連接詞，後須接完整子句。"
+  },
+  {
+    "id": "G03",
+    "part": "Part 5",
+    "category": "grammar",
+    "prompt": "Neither the marketing manager nor the team leads ______ aware of the sudden deadline change.",
+    "options": [
+      "A. was",
+      "B. is",
+      "C. were",
+      "D. has been"
+    ],
+    "answer": 2,
+    "zh": "行銷經理和各組長都不知道截止日期突然變更了。",
+    "explanation": "Neither A nor B 連接主詞時，動詞單複數採「就近原則」，依較近的 the team leads（複數）決定，因此選複數動詞 were。"
+  },
+  {
+    "id": "G04",
+    "part": "Part 5",
+    "category": "grammar",
+    "prompt": "By the time the CEO arrives at the venue, the setup crew ______ testing the microphones.",
+    "options": [
+      "A. will have finished",
+      "B. finished",
+      "C. finishes",
+      "D. has finished"
+    ],
+    "answer": 0,
+    "zh": "等執行長抵達會場時，佈置團隊將會已經測試完麥克風了。",
+    "explanation": "By the time + 現在式子句（表未來時間），主要子句固定搭配未來完成式（will have + p.p.），強調在該時間點前動作已完成。"
+  },
+  {
+    "id": "G05",
+    "part": "Part 5",
+    "category": "grammar",
+    "prompt": "The updated safety manual is currently ______ review by the legal department.",
+    "options": [
+      "A. over",
+      "B. between",
+      "C. under",
+      "D. toward"
+    ],
+    "answer": 2,
+    "zh": "更新後的安全手冊目前正由法務部門審核中。",
+    "explanation": "固定片語 under review 表示「正在審核中」，類似常見多益片語還有 under construction（施工中）、under discussion（討論中）。"
+  },
+  {
+    "id": "G06",
+    "part": "Part 5",
+    "category": "grammar",
+    "prompt": "Employees ______ ID badges are lost should notify the security desk immediately.",
+    "options": [
+      "A. who",
+      "B. whom",
+      "C. whose",
+      "D. which"
+    ],
+    "answer": 2,
+    "zh": "識別證遺失的員工應立即通知保全櫃台。",
+    "explanation": "空格後接名詞 ID badges，需表達所有關係「員工的識別證」，故選所有格關係代名詞 whose。"
+  },
+  {
+    "id": "G07",
+    "part": "Part 5",
+    "category": "grammar",
+    "prompt": "Ms. Hsu requested that the quarterly report ______ to the board before Wednesday.",
+    "options": [
+      "A. be sent",
+      "B. sends",
+      "C. was sent",
+      "D. sending"
+    ],
+    "answer": 0,
+    "zh": "徐小姐要求季度報告必須在週三前送交董事會。",
+    "explanation": "表示要求、建議的動詞 request，後方 that 子句須採假設語氣（should + 原形動詞，should 可省略），報告是「被送交」，故選被動原形 be sent。"
+  },
+  {
+    "id": "G08",
+    "part": "Part 5",
+    "category": "grammar",
+    "prompt": "We look forward to ______ with your engineering team on the solar panel project.",
+    "options": [
+      "A. collaborating",
+      "B. collaboration",
+      "C. collaborate",
+      "D. collaborated"
+    ],
+    "answer": 0,
+    "zh": "我們期待在太陽能板專案上與貴公司的工程團隊合作。",
+    "explanation": "片語 look forward to 中的 to 是介系詞，後面應接動名詞 V-ing（collaborating），不可接原形動詞。且後方有 with，故不選名詞 collaboration。"
+  },
+  {
+    "id": "G09",
+    "part": "Part 5",
+    "category": "grammar",
+    "prompt": "______ we lower the unit cost by 10 percent, we will not meet our profit target.",
+    "options": [
+      "A. Provided",
+      "B. Unless",
+      "C. Once",
+      "D. Whether"
+    ],
+    "answer": 1,
+    "zh": "除非我們將單位成本降低百分之十，否則將無法達成獲利目標。",
+    "explanation": "前後句邏輯為「除非……否則無法……」，選 Unless（= if not）。Provided（倘若）、Once（一旦）、Whether（是否）皆不符句意。"
+  },
+  {
+    "id": "G10",
+    "part": "Part 5",
+    "category": "grammar",
+    "prompt": "Several new software tools were introduced ______ streamline the onboarding process.",
+    "options": [
+      "A. so that",
+      "B. in order to",
+      "C. despite",
+      "D. whereas"
+    ],
+    "answer": 1,
+    "zh": "公司引進了數種新的軟體工具，以簡化新員工報到流程。",
+    "explanation": "空格後是原形動詞 streamline，應選表目的且後接原形動詞的片語 in order to。so that 後須接完整子句。"
+  },
+  {
+    "id": "G11",
+    "part": "Part 5",
+    "category": "grammar",
+    "prompt": "The hotel offers complimentary airport shuttle service ______ all registered guests.",
+    "options": [
+      "A. from",
+      "B. at",
+      "C. of",
+      "D. for"
+    ],
+    "answer": 3,
+    "zh": "這家飯店為所有已登記入住的房客提供免費機場接駁服務。",
+    "explanation": "表示提供對象時常用 offer sth. for / to sb.。在四個選項中只有 for 表達「為了／提供給（對象）」。"
+  },
+  {
+    "id": "G12",
+    "part": "Part 5",
+    "category": "grammar",
+    "prompt": "Having completed the inspection ahead of schedule, the technicians ______ to their next assignment.",
+    "options": [
+      "A. to proceed",
+      "B. proceeded",
+      "C. proceeding",
+      "D. proceeds"
+    ],
+    "answer": 1,
+    "zh": "提前完成檢查後，技師們便繼續前往下一項任務。",
+    "explanation": "句首為完成分詞構句，逗號後需要完整的主要子句與限定動詞（主詞為複數 the technicians），過去式 proceeded 正確。"
+  },
+  {
+    "id": "G13",
+    "part": "Part 5",
+    "category": "grammar",
+    "prompt": "The revised refund policy applies to any item ______ within thirty days of delivery.",
+    "options": [
+      "A. return",
+      "B. returning",
+      "C. returns",
+      "D. returned"
+    ],
+    "answer": 3,
+    "zh": "修訂後的退款政策適用於在送達後三十天內退回的任何商品。",
+    "explanation": "item（商品）是被退回的對象，此處為省略 which is 的過去分詞片語修飾名詞，故選過去分詞 returned。"
+  },
+  {
+    "id": "G14",
+    "part": "Part 5",
+    "category": "grammar",
+    "prompt": "Our sales team exceeded last year's figures ______ the overall slowdown in retail demand.",
+    "options": [
+      "A. even if",
+      "B. rather than",
+      "C. in spite of",
+      "D. as soon as"
+    ],
+    "answer": 2,
+    "zh": "儘管零售需求整體放緩，我們的業務團隊仍超越了去年的業績。",
+    "explanation": "空格後接名詞片語「the overall slowdown...」且前後語意轉折，需用介系詞片語 in spite of（= despite）。even if 為連接詞。"
+  },
+  {
+    "id": "G15",
+    "part": "Part 5",
+    "category": "grammar",
+    "prompt": "Should you ______ any difficulties accessing the portal, please contact our help desk.",
+    "options": [
+      "A. encountered",
+      "B. encountering",
+      "C. encounters",
+      "D. encounter"
+    ],
+    "answer": 3,
+    "zh": "如果您在登入入口網站時遇到任何困難，請聯絡我們的客服支援中心。",
+    "explanation": "If you should encounter... 省略 If 後將助動詞 Should 提前倒裝，後方動詞仍須保持原形 encounter。"
+  },
+  {
+    "id": "P01",
+    "part": "Part 5",
+    "category": "pos",
+    "prompt": "The customer service team responded ______ to all inquiries regarding the recall.",
+    "options": [
+      "A. promptly",
+      "B. prompt",
+      "C. promptness",
+      "D. prompted"
+    ],
+    "answer": 0,
+    "zh": "客服團隊針對所有與召回相關的詢問都做出了迅速的回應。",
+    "explanation": "空格位於不及物動詞 responded 之後，需用副詞 promptly（迅速地）來修飾動作。"
+  },
+  {
+    "id": "P02",
+    "part": "Part 5",
+    "category": "pos",
+    "prompt": "We appreciate your ______ in the annual employee satisfaction survey.",
+    "options": [
+      "A. participate",
+      "B. participant",
+      "C. participation",
+      "D. participatory"
+    ],
+    "answer": 2,
+    "zh": "我們感謝您參與年度員工滿意度調查。",
+    "explanation": "所有格 your 後需接名詞；依語意「感謝您的參與」應選抽象名詞 participation，而非指人的 participant（參與者）。"
+  },
+  {
+    "id": "P03",
+    "part": "Part 5",
+    "category": "pos",
+    "prompt": "Mr. Chen delivered a remarkably ______ presentation on supply chain resilience.",
+    "options": [
+      "A. persuade",
+      "B. persuasion",
+      "C. persuasive",
+      "D. persuasively"
+    ],
+    "answer": 2,
+    "zh": "陳先生發表了一場極具說服力的供應鏈韌性簡報。",
+    "explanation": "副詞 remarkably 與名詞 presentation 之間需填入形容詞來修飾 presentation，故選 persuasive（有說服力的）。"
+  },
+  {
+    "id": "P04",
+    "part": "Part 5",
+    "category": "pos",
+    "prompt": "Final ______ of the travel itinerary must be obtained from the regional director.",
+    "options": [
+      "A. approval",
+      "B. approve",
+      "C. approving",
+      "D. approved"
+    ],
+    "answer": 0,
+    "zh": "差旅路線的最終核准必須由區域總監簽發。",
+    "explanation": "形容詞 Final 與介系詞 of 之間需填入名詞作為句子主詞，故選 approval（核准）。"
+  },
+  {
+    "id": "P05",
+    "part": "Part 5",
+    "category": "pos",
+    "prompt": "The new accounting platform makes generating tax summaries far more ______.",
+    "options": [
+      "A. efficiency",
+      "B. efficiently",
+      "C. efficiencies",
+      "D. efficient"
+    ],
+    "answer": 3,
+    "zh": "新的會計平台讓產生稅務彙總表變得有效率多了。",
+    "explanation": "句型為 make + 受詞（generating tax summaries）+ 受詞補語（形容詞），且有比較級標記 far more，故選形容詞 efficient。"
+  },
+  {
+    "id": "P06",
+    "part": "Part 5",
+    "category": "pos",
+    "prompt": "All invoices should be reviewed ______ before payment is released.",
+    "options": [
+      "A. thorough",
+      "B. thoroughness",
+      "C. most thorough",
+      "D. thoroughly"
+    ],
+    "answer": 3,
+    "zh": "所有發票在撥款前都應該徹底審核。",
+    "explanation": "空格修飾被動動詞片語 should be reviewed，需使用副詞 thoroughly（徹底地）。"
+  },
+  {
+    "id": "P07",
+    "part": "Part 5",
+    "category": "pos",
+    "prompt": "Please verify the ______ of your shipping address before confirming the order.",
+    "options": [
+      "A. accurate",
+      "B. accurately",
+      "C. accuracy",
+      "D. accuracies"
+    ],
+    "answer": 2,
+    "zh": "請在確認訂單前核實您的收件地址是否正確無誤。",
+    "explanation": "定冠詞 the 與介系詞 of 之間必須填入不可數名詞 accuracy（正確性／準確度）。"
+  },
+  {
+    "id": "P08",
+    "part": "Part 5",
+    "category": "pos",
+    "prompt": "Candidates with prior ______ in customs clearance will be given preference.",
+    "options": [
+      "A. experienced",
+      "B. experience",
+      "C. experiential",
+      "D. experiencing"
+    ],
+    "answer": 1,
+    "zh": "具有報關相關經驗的應徵者將獲優先考量。",
+    "explanation": "形容詞 prior（先前的）後方需要名詞，表「工作經驗」時為不可數名詞 experience。"
+  },
+  {
+    "id": "P09",
+    "part": "Part 5",
+    "category": "pos",
+    "prompt": "The board approved a ______ expansion into three Southeast Asian markets.",
+    "options": [
+      "A. strategic",
+      "B. strategy",
+      "C. strategically",
+      "D. strategize"
+    ],
+    "answer": 0,
+    "zh": "董事會批准了一項進軍三個東南亞市場的策略性擴張計畫。",
+    "explanation": "冠詞 a 與名詞 expansion 之間需填入形容詞，故選 strategic（策略性的）。"
+  },
+  {
+    "id": "P10",
+    "part": "Part 5",
+    "category": "pos",
+    "prompt": "Sales figures remained ______ throughout the first half of the fiscal year.",
+    "options": [
+      "A. consistent",
+      "B. consistently",
+      "C. consistency",
+      "D. consist"
+    ],
+    "answer": 0,
+    "zh": "在本會計年度上半年期間，銷售數字維持穩定一致。",
+    "explanation": "remain 為連綴動詞，後方需接形容詞作主詞補語，故選 consistent（一致的／穩定的）。"
+  },
+  {
+    "id": "P11",
+    "part": "Part 5",
+    "category": "pos",
+    "prompt": "Visitors must follow the security officer's ______ upon entering the research facility.",
+    "options": [
+      "A. instruct",
+      "B. instructive",
+      "C. instructions",
+      "D. instructed"
+    ],
+    "answer": 2,
+    "zh": "訪客進入研究設施時必須遵守保全人員的指示。",
+    "explanation": "所有格 security officer's 後應接名詞，表示「指示／說明」常用複數名詞 instructions。"
+  },
+  {
+    "id": "P12",
+    "part": "Part 5",
+    "category": "pos",
+    "prompt": "The packaging line was ______ upgraded to reduce plastic waste by forty percent.",
+    "options": [
+      "A. significant",
+      "B. significance",
+      "C. signify",
+      "D. significantly"
+    ],
+    "answer": 3,
+    "zh": "包裝產線已大幅升級，以將塑膠廢棄物減少百分之四十。",
+    "explanation": "空格位於助動詞 was 與過去分詞 upgraded 之間，應填入副詞 significantly（顯著地／大幅地）修飾動詞。"
+  },
+  {
+    "id": "P13",
+    "part": "Part 5",
+    "category": "pos",
+    "prompt": "Harbor View Hotel offers ______ meeting spaces ideal for executive retreats.",
+    "options": [
+      "A. spacious",
+      "B. space",
+      "C. spaciously",
+      "D. spaciousness"
+    ],
+    "answer": 0,
+    "zh": "海灣景觀飯店提供寬敞的會議空間，非常適合高階主管會議。",
+    "explanation": "空格修飾名詞片語 meeting spaces，需使用形容詞 spacious（寬敞的）。"
+  },
+  {
+    "id": "V01",
+    "part": "Part 5",
+    "category": "vocab",
+    "prompt": "Please ______ the attached membership form and return it by Friday.",
+    "options": [
+      "A. complete",
+      "B. remain",
+      "C. depart",
+      "D. attend"
+    ],
+    "answer": 0,
+    "zh": "請填妥隨附的會員申請表並於週五前寄回。",
+    "explanation": "complete a form 為多益極高頻搭配詞，表示「填寫／完成表格」。remain（保持）、depart（出發）、attend（出席）語意不合。"
+  },
+  {
+    "id": "V02",
+    "part": "Part 5",
+    "category": "vocab",
+    "prompt": "Because of high demand, our warehouse can no longer ______ next-day shipping on bulk orders.",
+    "options": [
+      "A. cancel",
+      "B. guarantee",
+      "C. borrow",
+      "D. divide"
+    ],
+    "answer": 1,
+    "zh": "由於需求過高，我們的倉庫無法再保證大宗訂單能隔日出貨。",
+    "explanation": "guarantee（保證）符合商業交貨承諾語境。其餘選項分別為取消、借入、分割，均不合理。"
+  },
+  {
+    "id": "V03",
+    "part": "Part 5",
+    "category": "vocab",
+    "prompt": "The conference keynote speaker addressed several ______ trends in renewable energy.",
+    "options": [
+      "A. vacant",
+      "B. fragile",
+      "C. emerging",
+      "D. expired"
+    ],
+    "answer": 2,
+    "zh": "研討會主講人探討了再生能源領域的幾項新興趨勢。",
+    "explanation": "emerging trends 意為「新興趨勢」。vacant（空缺的）、fragile（易碎的）、expired（過期的）皆無法修飾 trends。"
+  },
+  {
+    "id": "V04",
+    "part": "Part 5",
+    "category": "vocab",
+    "prompt": "Passengers are reminded to keep their personal belongings ______ at all times.",
+    "options": [
+      "A. attended",
+      "B. secure",
+      "C. narrow",
+      "D. mutual"
+    ],
+    "answer": 1,
+    "zh": "提醒旅客隨時妥善保管個人隨身物品。",
+    "explanation": "keep sth. secure 表示「妥善保管／確保安全」。attended 多用於無人看管反義 unattended；narrow（狹窄）、mutual（互相）不合。"
+  },
+  {
+    "id": "V05",
+    "part": "Part 5",
+    "category": "vocab",
+    "prompt": "After months of negotiation, both firms signed a five-year ______ agreement.",
+    "options": [
+      "A. permission",
+      "B. furniture",
+      "C. luggage",
+      "D. distribution"
+    ],
+    "answer": 3,
+    "zh": "經過數個月的談判，兩家公司簽署了一份為期五年的經銷協議。",
+    "explanation": "distribution agreement 為商業核心用語，意指「經銷／分銷協議」。"
+  },
+  {
+    "id": "V06",
+    "part": "Part 5",
+    "category": "vocab",
+    "prompt": "The IT department will ______ a new cybersecurity firewall over the weekend.",
+    "options": [
+      "A. hire",
+      "B. install",
+      "C. retire",
+      "D. fold"
+    ],
+    "answer": 1,
+    "zh": "資訊部門將在週末安裝一套新的網路安全防火牆。",
+    "explanation": "install（安裝）搭配軟體、系統或設備（firewall）。retire（退休）、hire（僱用）、fold（折疊）不合。"
+  },
+  {
+    "id": "V07",
+    "part": "Part 5",
+    "category": "vocab",
+    "prompt": "Employees who wish to attend the workshop should ______ through the intranet portal.",
+    "options": [
+      "A. hesitate",
+      "B. complain",
+      "C. register",
+      "D. predict"
+    ],
+    "answer": 2,
+    "zh": "有意參加工作坊的員工請透過內部網路入口網站報名。",
+    "explanation": "register for / through 表示「報名／註冊」，是多益會議活動最常見動詞。"
+  },
+  {
+    "id": "V08",
+    "part": "Part 5",
+    "category": "vocab",
+    "prompt": "The quarterly earnings report exceeded analysts' initial ______ by nearly twelve percent.",
+    "options": [
+      "A. fares",
+      "B. recipes",
+      "C. curtains",
+      "D. forecasts"
+    ],
+    "answer": 3,
+    "zh": "季度財報收益比分析師最初的預測高出近百分之十二。",
+    "explanation": "forecasts（預測／預估）常搭配財報與分析師。recipes（食譜）、fares（票價）、curtains（窗簾）不合。"
+  },
+  {
+    "id": "V09",
+    "part": "Part 5",
+    "category": "vocab",
+    "prompt": "Please ______ me immediately if there are any discrepancies on the bill of lading.",
+    "options": [
+      "A. reject",
+      "B. notify",
+      "C. rent",
+      "D. admire"
+    ],
+    "answer": 1,
+    "zh": "若提單上有任何不符之處，請立即通知我。",
+    "explanation": "notify sb. if... 表示「若有……請通知某人」。discrepancies（差異／不符）也是多益貿易閱讀常客。"
+  },
+  {
+    "id": "V10",
+    "part": "Part 5",
+    "category": "vocab",
+    "prompt": "All contractors must ______ with the factory's environmental safety standards.",
+    "options": [
+      "A. apply",
+      "B. reply",
+      "C. comply",
+      "D. rely"
+    ],
+    "answer": 2,
+    "zh": "所有承包商都必須遵守工廠的環境安全標準。",
+    "explanation": "comply with 為必背高頻片語，意指「遵守（規定／標準）」。rely on（依賴）、apply for（申請）、reply to（回覆）。"
+  },
+  {
+    "id": "V11",
+    "part": "Part 5",
+    "category": "vocab",
+    "prompt": "Parking is ______ to authorized staff vehicles on weekdays.",
+    "options": [
+      "A. creative",
+      "B. generous",
+      "C. delicious",
+      "D. restricted"
+    ],
+    "answer": 3,
+    "zh": "平日停車場僅限獲授權的員工車輛停放。",
+    "explanation": "be restricted to 表示「僅限於／受限於……」，常用於標示與公告。"
+  },
+  {
+    "id": "V12",
+    "part": "Part 5",
+    "category": "vocab",
+    "prompt": "The company plans to ______ its headquarters to a larger building near the port.",
+    "options": [
+      "A. repeat",
+      "B. relocate",
+      "C. resign",
+      "D. reimburse"
+    ],
+    "answer": 1,
+    "zh": "該公司計畫將總部搬遷至港口附近一棟更大的大樓。",
+    "explanation": "relocate（搬遷／遷移）搭配 office、headquarters 或 warehouse。reimburse（報銷）、resign（辭職）。"
+  },
+  {
+    "id": "R01",
+    "part": "Part 7",
+    "category": "reading",
+    "passage": "MEMO\nTo: All Staff\nFrom: Facilities Management\nDate: April 14\nSubject: Elevator Maintenance\n\nPlease be advised that Elevators 1 and 2 in the main lobby will be out of service on Saturday, April 18, from 8:00 A.M. to 2:00 P.M. for scheduled safety inspections. During this time, staff working over the weekend should use the service elevator located behind the mailroom. Normal operation will resume at 2:00 P.M.",
+    "prompt": "What are employees instructed to do on Saturday morning?",
+    "options": [
+      "A. Use the service elevator behind the mailroom.",
+      "B. Work remotely from home.",
+      "C. Enter through the rear parking garage.",
+      "D. Reschedule all weekend meetings."
+    ],
+    "answer": 0,
+    "zh": "員工被指示在週六早上怎麼做？",
+    "explanation": "公告第二句明確寫出：週末上班人員在維護期間應使用位於郵件室後方的貨梯／工作電梯（service elevator located behind the mailroom）。"
+  },
+  {
+    "id": "R02",
+    "part": "Part 7",
+    "category": "reading",
+    "passage": "MEMO\nTo: All Staff\nFrom: Facilities Management\nDate: April 14\nSubject: Elevator Maintenance\n\nPlease be advised that Elevators 1 and 2 in the main lobby will be out of service on Saturday, April 18, from 8:00 A.M. to 2:00 P.M. for scheduled safety inspections. During this time, staff working over the weekend should use the service elevator located behind the mailroom. Normal operation will resume at 2:00 P.M.",
+    "prompt": "Why will the main lobby elevators be unavailable?",
+    "options": [
+      "A. They are being permanently replaced.",
+      "B. They require emergency flood repairs.",
+      "C. They are reserved for moving office furniture.",
+      "D. They are undergoing scheduled safety inspections."
+    ],
+    "answer": 3,
+    "zh": "大廳電梯為何無法使用？",
+    "explanation": "原文指出停用原因是為了進行例行安全檢查（for scheduled safety inspections），而非永久更換或淹水維修。"
+  },
+  {
+    "id": "R03",
+    "part": "Part 7",
+    "category": "reading",
+    "passage": "E-mail\nFrom: billing@northstar-cloud.com\nTo: accounting@harbortrade.tw\nSubject: Invoice #NS-4082 Reminder\n\nDear Customer,\nThis is a friendly reminder that Invoice #NS-4082 in the amount of $1,450 for your annual cloud storage plan is due on May 5. If payment is received after May 10, a 5% late fee will be applied. If you have already submitted your payment via bank transfer, please send a copy of the receipt to this address so we can update your account.",
+    "prompt": "When will a late fee be charged?",
+    "options": [
+      "A. Starting on May 1.",
+      "B. On May 5 at noon.",
+      "C. If payment arrives after May 10.",
+      "D. Immediately upon receipt of the email."
+    ],
+    "answer": 2,
+    "zh": "什麼時候會開始收取逾期滯納金？",
+    "explanation": "到期日雖為 May 5，但信中說明若付款在 May 10 之後收到（after May 10），才會加收 5% 滯納金，這是常見細節陷阱題。"
+  },
+  {
+    "id": "R04",
+    "part": "Part 7",
+    "category": "reading",
+    "passage": "E-mail\nFrom: billing@northstar-cloud.com\nTo: accounting@harbortrade.tw\nSubject: Invoice #NS-4082 Reminder\n\nDear Customer,\nThis is a friendly reminder that Invoice #NS-4082 in the amount of $1,450 for your annual cloud storage plan is due on May 5. If payment is received after May 10, a 5% late fee will be applied. If you have already submitted your payment via bank transfer, please send a copy of the receipt to this address so we can update your account.",
+    "prompt": "What should a customer who has already paid by bank transfer do?",
+    "options": [
+      "A. E-mail a copy of the payment receipt.",
+      "B. Call customer service to cancel the plan.",
+      "C. Submit a second payment online.",
+      "D. Wait for next year's invoice."
+    ],
+    "answer": 0,
+    "zh": "已經透過銀行轉帳付款的客戶應該做什麼？",
+    "explanation": "最後一句指示：若已轉帳，請寄送收據影本至此信箱（send a copy of the receipt to this address）以利更新帳務。"
+  },
+  {
+    "id": "R05",
+    "part": "Part 7",
+    "category": "reading",
+    "passage": "NOTICE: BrightBean Coffee Roasters\nGrand Reopening Event — June 6–8!\nAfter a three-week renovation, our Harbor District café is reopening with expanded seating and faster Wi-Fi. Bring this flyer during the opening weekend to receive a 20% discount on all specialty beverages and a complimentary pastry with any purchase over $12.",
+    "prompt": "What is required to receive the 20% beverage discount?",
+    "options": [
+      "A. Purchasing at least three cups.",
+      "B. Signing up for a monthly subscription.",
+      "C. Bringing the event flyer during opening weekend.",
+      "D. Arriving before 9:00 A.M."
+    ],
+    "answer": 2,
+    "zh": "需要滿足什麼條件才能享有飲品八折優惠？",
+    "explanation": "原文提及 Bring this flyer during the opening weekend to receive a 20% discount，因此必須在開幕週末攜帶傳單。"
+  },
+  {
+    "id": "R06",
+    "part": "Part 7",
+    "category": "reading",
+    "passage": "NOTICE: BrightBean Coffee Roasters\nGrand Reopening Event — June 6–8!\nAfter a three-week renovation, our Harbor District café is reopening with expanded seating and faster Wi-Fi. Bring this flyer during the opening weekend to receive a 20% discount on all specialty beverages and a complimentary pastry with any purchase over $12.",
+    "prompt": "Why was the café recently closed?",
+    "options": [
+      "A. It relocated to a different city.",
+      "B. It had a shortage of coffee beans.",
+      "C. It hosted a private corporate training.",
+      "D. It underwent a three-week renovation."
+    ],
+    "answer": 3,
+    "zh": "這家咖啡店最近為什麼停業？",
+    "explanation": "句首提到 After a three-week renovation，說明先前進行了為期三週的整修。"
+  },
+  {
+    "id": "R07",
+    "part": "Part 6",
+    "category": "reading",
+    "passage": "To: Sales Team\nSubject: Q3 Training Workshop\n\nNext Thursday, we will host a mandatory negotiation workshop led by consultant Karen Wu. ______ participants are required to read the attached case study before the session begins so that we can maximize discussion time.",
+    "prompt": "Choose the best word to fill in the blank.",
+    "options": [
+      "A. Every",
+      "B. All",
+      "C. Each",
+      "D. Much"
+    ],
+    "answer": 1,
+    "zh": "選出最適合填入空格的詞彙。",
+    "explanation": "空格後接可數複數名詞 participants 且搭配複數動詞 are，必須選 All。Every 與 Each 後接單數名詞，Much 接不可數名詞。"
+  },
+  {
+    "id": "R08",
+    "part": "Part 6",
+    "category": "reading",
+    "passage": "Order Confirmation — Pacific Office Supply\nThank you for your order (#88219). Your ergonomic chairs are currently being prepared for dispatch. Once the shipment leaves our warehouse, you will receive a tracking link via e-mail. ______, please contact support@pacificsupply.com if you need to modify your delivery address.",
+    "prompt": "Choose the best transition for the blank.",
+    "options": [
+      "A. As a result",
+      "B. On the contrary",
+      "C. For example",
+      "D. In the meantime"
+    ],
+    "answer": 3,
+    "zh": "選出最適合填入空格的轉折語。",
+    "explanation": "前句說「出貨後會收到追蹤連結」，後句說「若要修改地址請聯絡客服」，指在等待出貨期間的動作，故選 In the meantime（在此期間）。"
+  },
+  {
+    "id": "R09",
+    "part": "Part 7",
+    "category": "reading",
+    "passage": "JOB POSTING — Junior Logistics Coordinator\nBlueWave Freight is seeking a detail-oriented coordinator to join our Kaohsiung branch. Responsibilities include preparing export declarations, tracking container vessels, and liaising with customs brokers. Candidates must hold a bachelor's degree and be fluent in both English and Mandarin. Prior experience with ERP software is preferred but not required.",
+    "prompt": "Which of the following is NOT required for applicants?",
+    "options": [
+      "A. A bachelor's degree.",
+      "B. Prior experience with ERP software.",
+      "C. Fluency in English.",
+      "D. Fluency in Mandarin."
+    ],
+    "answer": 1,
+    "zh": "以下哪一項「不是」應徵者的必要條件？",
+    "explanation": "最後一句寫明 Prior experience with ERP software is preferred but not required（優先但非必要），故選 B。"
+  },
+  {
+    "id": "R10",
+    "part": "Part 7",
+    "category": "reading",
+    "passage": "JOB POSTING — Junior Logistics Coordinator\nBlueWave Freight is seeking a detail-oriented coordinator to join our Kaohsiung branch. Responsibilities include preparing export declarations, tracking container vessels, and liaising with customs brokers. Candidates must hold a bachelor's degree and be fluent in both English and Mandarin. Prior experience with ERP software is preferred but not required.",
+    "prompt": "What is one of the responsibilities mentioned in the job posting?",
+    "options": [
+      "A. Tracking container vessels.",
+      "B. Recruiting new warehouse drivers.",
+      "C. Designing marketing websites.",
+      "D. Auditing annual tax returns."
+    ],
+    "answer": 0,
+    "zh": "徵才啟事中提到的職責之一是什麼？",
+    "explanation": "內文列出三項職責：準備出口申報、追蹤貨櫃船（tracking container vessels）以及與報關行聯繫。"
+  }
+];
+
+    const CATEGORY_META = {
+      listening: { name: 'Part 2 聽力應答', cls: 'listening' },
+      grammar:   { name: 'Part 5 文法結構', cls: 'grammar' },
+      pos:       { name: 'Part 5 詞性變化', cls: 'pos' },
+      vocab:     { name: 'Part 5 核心字彙', cls: 'vocab' },
+      reading:   { name: 'Part 6/7 商業閱讀', cls: 'reading' }
+    };
+
+    const DEFAULT_FEED_URL = './questions.json';
+
+    const PERSONAS = {
+      gentle: {
+        emoji: '🌱',
+        bannerPending: (left, target) => `今天只要再完成 ${left} 題就達標（目標 ${target} 題），慢慢來、保持節奏就很棒了！`,
+        bannerUrgent: (left) => `快到今天的目標時間囉，還差 ${left} 題，花 5 分鐘溫柔收尾吧！`,
+        bannerDone: (target) => `太棒了！今天的 ${target} 題任務已全部達成，記得讓大腦好好休息。`,
+        modalTitle: '溫柔小提醒：留一點時間給自己',
+        modalBody: (left, goal) => `目前距離 ${goal} 分的夢想又更近一點點，今天還差 ${left} 題。不用給自己太大壓力，現在先做個 3 題暖身吧！`
+      },
+      spartan: {
+        emoji: '⚔️',
+        bannerPending: (left, target) => `警告：今日進度尚未達標！還欠 ${left} 題（目標 ${target} 題）。分數不會自己長出來。`,
+        bannerUrgent: (left) => `警報！距離截止所剩無幾，還有 ${left} 題沒動！立刻打開題組完成它！`,
+        bannerDone: (target) => `任務完成（${target} 題）。很好，維持這種紀律，700 分是你的基本盤。`,
+        modalTitle: '逾期警告：立刻歸位作答！',
+        modalBody: (left, goal) => `你以為多益 ${goal} 分是許願來的嗎？今日欠債 ${left} 題！關掉藉口，現在馬上坐下來把這幾題清完！`
+      },
+      dramatic: {
+        emoji: '🥺',
+        bannerPending: (left, target) => `多益 700 分正在角落含淚望著你……今天還差 ${left} 題（共 ${target} 題），別放生它好嗎？`,
+        bannerUrgent: (left) => `天啊！只剩最後倒數了，還有 ${left} 題沒寫，打卡紀錄快哭暈在廁所了！`,
+        bannerDone: (target) => `嗚嗚太感動了！${target} 題全部收工，700 分今天對你比了一個愛心！`,
+        modalTitle: '救命啊！連續打卡正在發抖',
+        modalBody: (left, goal) => `我為了你的多益 ${goal} 分精心挑好題目，結果你居然想已讀不回？還差 ${left} 題，拜託看一眼再睡嘛！`
+      }
+    };
+
+    const STORAGE_KEY = 'toeic700_sprint_state_v1';
+
+    function escapeAttrJs(str) {
+      return escapeHtml(String(str ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'"));
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function todayKey(offsetDays = 0) {
+      const d = new Date();
+      d.setHours(0, 0, 0, 0);
+      d.setDate(d.getDate() + offsetDays);
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
+    }
+
+    function defaultState() {
+      return {
+        settings: {
+          goalScore: 700,
+          dailyTarget: 20,
+          deadline: '22:00',
+          persona: 'gentle',
+          silentMode: false,
+          soundOn: true,
+          speechRate: 1,
+          quizMode: 'instant'
+        },
+        history: {},
+        catStats: {
+          listening: { total: 0, correct: 0 },
+          grammar:   { total: 0, correct: 0 },
+          pos:       { total: 0, correct: 0 },
+          vocab:     { total: 0, correct: 0 },
+          reading:   { total: 0, correct: 0 }
+        },
+        mistakes: {},
+        seenIds: {},           // { [id]: count }
+        customQuestions: [],   // imported / fetched / AI-generated questions
+        feedConfig: {
+          autoEnabled: true,
+          interval: 'always',  // always | 6h | 24h
+          urls: [DEFAULT_FEED_URL],
+          lastSyncAt: null,
+          lastSyncMsg: '',
+          lastSyncLevel: ''    // ok | warn | err
+        },
+        aiConfig: {
+          endpoint: '',
+          model: '',
+          apiKey: '',
+          count: 10,
+          category: 'mixed'
+        },
+        webConfig: { cats: ['vocab', 'grammar', 'pos', 'listening', 'reading'], count: 20, threshold: 20, lastAutoAt: null },
+        blocked: [],           // 使用者刪除的題目，不再抓回
+        recent: [],            // 最近作答對錯（1/0），用於分數推估
+        dailySession: null,
+        extraCounter: 0
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        const base = defaultState();
+        return {
+          ...base,
+          ...parsed,
+          settings: { ...base.settings, ...(parsed.settings || {}) },
+          catStats: { ...base.catStats, ...(parsed.catStats || {}) },
+          feedConfig: {
+            ...base.feedConfig,
+            ...(parsed.feedConfig || {}),
+            urls: Array.isArray(parsed.feedConfig?.urls) ? parsed.feedConfig.urls : [DEFAULT_FEED_URL]
+          },
+          aiConfig: { ...base.aiConfig, ...(parsed.aiConfig || {}) },
+          webConfig: { ...base.webConfig, ...(parsed.webConfig || {}) },
+          history: parsed.history || {},
+          mistakes: parsed.mistakes || {},
+          seenIds: parsed.seenIds || {},
+          customQuestions: Array.isArray(parsed.customQuestions) ? parsed.customQuestions : []
+        };
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+    let activeSession = null;
+    let deferredPrompt = null;
+
+    let questionCache = null;   // Map(id → 題目)，題庫變動時清掉重建
+
+    function saveState() {
+      questionCache = null;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('儲存空間已滿，建議先清除部分舊題庫或匯出備份');
+      }
+    }
+
+    // =====================================================
+    // Merged Question Pool & Smart Unseen-First Picker
+    // =====================================================
+    function questionMap() {
+      if (!questionCache) {
+        questionCache = new Map();
+        for (const q of [...QUESTION_BANK, ...(state.customQuestions || [])]) {
+          if (q && q.id && !questionCache.has(q.id)) questionCache.set(q.id, q);
+        }
+      }
+      return questionCache;
+    }
+
+    function getAllQuestions() { return [...questionMap().values()]; }
+
+    function getQuestion(id) { return questionMap().get(id) || null; }
+
+    // 同一句問句可能配不同短文，所以連短文一起比對
+    function questionKey(q) { return `${(q.passage || '').trim()}|${(q.prompt || '').trim()}`.toLowerCase(); }
+
+    function getUnseenQuestions() {
+      return getAllQuestions().filter(q => !(state.seenIds && state.seenIds[q.id]));
+    }
+
+    function hashString(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function mulberry32(a) {
+      return function () {
+        let t = (a += 0x6D2B79F5);
+        t = Math.imul(t ^ (t >>> 15), t | 1);
+        t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function isDue(id) {
+      const m = state.mistakes[id];
+      return !!m && (!m.dueAt || m.dueAt <= todayKey());
+    }
+
+    /** 抽題。mode：daily＝到期錯題（最多三成）＋依弱點配額的新題；unseen＝只以新題優先 */
+    function pickQuestionSet(count, seedStr, mode = 'daily') {
+      const rand = mulberry32(hashString(seedStr));
+      const pool = getAllQuestions().map(q => ({ q, r: rand(), unseen: !(state.seenIds && state.seenIds[q.id]) }));
+      const chosen = new Set();
+      const take = (list, n) => { for (const x of list) { if (n <= 0) break; if (!chosen.has(x)) { chosen.add(x); n--; } } };
+      const byRand = (a, b) => a.r - b.r;
+
+      if (mode === 'daily') {
+        take(pool.filter(x => isDue(x.q.id)).sort(byRand), Math.floor(count * 0.3));
+      }
+      // 正確率越低的題型分到越多題
+      const cats = Object.keys(CATEGORY_META);
+      const weight = c => { const s = state.catStats[c]; return 1 + 2 * (1 - (s && s.total >= 5 ? s.correct / s.total : 0.5)); };
+      const sum = cats.reduce((t, c) => t + weight(c), 0);
+      const room = count - chosen.size;
+      const fresh = pool.filter(x => x.unseen).sort(byRand);
+      cats.forEach(c => take(fresh.filter(x => x.q.category === c), Math.min(count - chosen.size, Math.floor(room * weight(c) / sum))));
+      take(fresh, count - chosen.size);
+      take(pool.filter(x => !x.unseen).sort((a, b) => (isDue(b.q.id) - isDue(a.q.id)) || (state.seenIds[a.q.id] - state.seenIds[b.q.id]) || a.r - b.r), count - chosen.size);
+      return [...chosen].sort(byRand).map(x => x.q.id);
+    }
+
+    function ensureDailySession() {
+      const tk = todayKey();
+      const target = Math.max(5, Math.min(40, Number(state.settings.dailyTarget) || 20));
+      if (!state.dailySession || state.dailySession.date !== tk) {
+        state.dailySession = {
+          date: tk,
+          label: `今日題組 (${tk.slice(5)})`,
+          kind: 'daily',
+          qIds: pickQuestionSet(target, tk),
+          answers: {},
+          recorded: {},
+          submitted: false,
+          cursor: 0
+        };
+        saveState();
+      } else {
+        // Filter out any deleted custom question IDs defensively
+        state.dailySession.qIds = (state.dailySession.qIds || []).filter(id => !!getQuestion(id));
+        if (!state.dailySession.qIds.length) {
+          state.dailySession.qIds = pickQuestionSet(target, tk);
+          state.dailySession.cursor = 0;
+          saveState();
+        }
+      }
+      // 跨過午夜時，把畫面上的舊每日題組換成今天的
+      if (!activeSession || (activeSession.kind === 'daily' && activeSession.date !== tk)) activeSession = state.dailySession;
+    }
+
+    function refreshDailyWithNewBank() {
+      const tk = todayKey();
+      const target = Math.max(5, Math.min(40, Number(state.settings.dailyTarget) || 20));
+      const answeredCount = state.dailySession ? Object.keys(state.dailySession.answers || {}).length : 0;
+      if (answeredCount > 0 && !confirm(`今日題組已作答 ${answeredCount} 題，確定要用最新題庫（優先未做新題）重新產生今日題組嗎？（已紀錄的分數與打卡不會消失）`)) {
+        return;
+      }
+      state.dailySession = {
+        date: tk,
+        label: `今日題組 (${tk.slice(5)})`,
+        kind: 'daily',
+        qIds: pickQuestionSet(target, `${tk}-refresh-${Date.now()}`),
+        answers: {},
+        recorded: {},
+        submitted: false,
+        cursor: 0
+      };
+      activeSession = state.dailySession;
+      saveState();
+      switchTab('quiz');
+      showToast('已用最新題庫重新抽題（優先未做新題）！');
+    }
+
+    function startUnseenPractice() {
+      const target = Math.max(5, Math.min(40, Number(state.settings.dailyTarget) || 20));
+      const unseen = getUnseenQuestions();
+      state.extraCounter += 1;
+      let qIds;
+      let label;
+      if (unseen.length > 0) {
+        qIds = pickQuestionSet(target, `${todayKey()}-unseen-${state.extraCounter}-${Date.now()}`, 'unseen');
+        label = `未做新題挑戰 #${state.extraCounter}`;
+        showToast(`已優先挑選未做新題（目前剩 ${unseen.length} 題未做）！`);
+      } else {
+        qIds = pickQuestionSet(target, `${todayKey()}-extra-${state.extraCounter}-${Date.now()}`, 'daily');
+        label = `全題複習加練 #${state.extraCounter}`;
+        showToast('目前題庫都已寫過一輪，已依弱點與錯題加練！可在「題庫」頁抓新題');
+      }
+      activeSession = {
+        date: todayKey(),
+        label,
+        kind: 'extra',
+        qIds,
+        answers: {},
+        recorded: {},
+        submitted: false,
+        cursor: 0
+      };
+      saveState();
+      switchTab('quiz');
+    }
+
+    function startMistakeQuiz() {
+      const all = Object.keys(state.mistakes).filter(id => !!getQuestion(id));
+      const due = all.filter(isDue);
+      const ids = due.length ? due : all;
+      if (!ids.length) {
+        showToast('目前沒有錯題需要重練！');
+        return;
+      }
+      activeSession = {
+        date: todayKey(),
+        label: `${due.length ? '今日到期錯題' : '錯題重練'}（${ids.length} 題）`,
+        kind: 'mistake',
+        qIds: ids,
+        answers: {},
+        recorded: {},
+        submitted: false,
+        cursor: 0
+      };
+      switchTab('quiz');
+    }
+
+    // =====================================================
+    // Question Validation, Normalization & Merge Engine
+    // =====================================================
+    function normalizeCategory(rawCat, rawPart) {
+      const c = String(rawCat || '').trim().toLowerCase();
+      if (['listening', 'listen', 'part2', 'part 2', '聽力'].includes(c)) return 'listening';
+      if (['grammar', 'gram', '文法'].includes(c)) return 'grammar';
+      if (['pos', 'partofspeech', 'part_of_speech', '詞性'].includes(c)) return 'pos';
+      if (['vocab', 'vocabulary', '字彙', '單字'].includes(c)) return 'vocab';
+      if (['reading', 'read', 'part6', 'part 6', 'part7', 'part 7', '閱讀'].includes(c)) return 'reading';
+      const p = String(rawPart || '').toLowerCase();
+      if (p.includes('2')) return 'listening';
+      if (p.includes('6') || p.includes('7')) return 'reading';
+      return 'grammar';
+    }
+
+    function inferPart(cat, rawPart) {
+      if (rawPart && String(rawPart).trim()) return String(rawPart).trim();
+      if (cat === 'listening') return 'Part 2';
+      if (cat === 'reading') return 'Part 7';
+      return 'Part 5';
+    }
+
+    function parseAnswerIndex(rawAns, optLen) {
+      if (typeof rawAns === 'number' && Number.isInteger(rawAns)) {
+        if (rawAns >= 0 && rawAns < optLen) return rawAns;
+        return -1;
+      }
+      const s = String(rawAns ?? '').trim().toUpperCase();
+      const map = { A: 0, B: 1, C: 2, D: 3 };
+      if (s in map && map[s] < optLen) return map[s];
+      if (/^[0-3]$/.test(s) && Number(s) < optLen) return Number(s);
+      return -1;
+    }
+
+    function normalizeOptions(rawOpts) {
+      if (!Array.isArray(rawOpts)) return null;
+      const letters = ['A', 'B', 'C', 'D'];
+      const cleaned = rawOpts.map(o => String(o ?? '').trim()).filter(Boolean);
+      if (cleaned.length < 3 || cleaned.length > 4) return null;
+      return cleaned.map((o, idx) => /^[A-D][\.\)\、]\s*/i.test(o) ? o : `${letters[idx]}. ${o}`);
+    }
+
+    function extractQuestionsArray(parsed) {
+      if (Array.isArray(parsed)) return parsed;
+      if (parsed && Array.isArray(parsed.questions)) return parsed.questions;
+      if (parsed && Array.isArray(parsed.data)) return parsed.data;
+      if (parsed && Array.isArray(parsed.items)) return parsed.items;
+      return null;
+    }
+
+    function extractJsonFromText(text) {
+      let cleaned = String(text || '').trim();
+      // Strip markdown code fences if present
+      const fenceMatch = cleaned.match(/```(?:json)?\s*([\s\S]*?)```/i);
+      if (fenceMatch) cleaned = fenceMatch[1].trim();
+      try {
+        return JSON.parse(cleaned);
+      } catch (e) {
+        // Fallback: try slicing from first [ or { to last ] or }
+        const firstArr = cleaned.indexOf('[');
+        const lastArr = cleaned.lastIndexOf(']');
+        if (firstArr !== -1 && lastArr > firstArr) {
+          return JSON.parse(cleaned.slice(firstArr, lastArr + 1));
+        }
+        const firstObj = cleaned.indexOf('{');
+        const lastObj = cleaned.lastIndexOf('}');
+        if (firstObj !== -1 && lastObj > firstObj) {
+          return JSON.parse(cleaned.slice(firstObj, lastObj + 1));
+        }
+        throw e;
+      }
+    }
+
+    function mergeImportedQuestions(rawList, sourceLabel) {
+      const existingIds = new Set(getAllQuestions().map(q => q.id));
+      const existingPrompts = new Set(getAllQuestions().map(questionKey));
+      (state.blocked || []).forEach(k => existingPrompts.add(k));
+
+      let added = 0;
+      let skippedDup = 0;
+      const errors = [];
+
+      rawList.forEach((raw, idx) => {
+        if (!raw || typeof raw !== 'object') {
+          errors.push(`第 ${idx + 1} 筆：不是物件`);
+          return;
+        }
+        const prompt = String(raw.prompt || raw.question || '').trim();
+        if (!prompt) {
+          errors.push(`第 ${idx + 1} 筆：缺少 prompt 題目文字`);
+          return;
+        }
+        const opts = normalizeOptions(raw.options);
+        if (!opts) {
+          errors.push(`第 ${idx + 1} 筆：options 需為 3～4 個選項`);
+          return;
+        }
+        const ans = parseAnswerIndex(raw.answer, opts.length);
+        if (ans === -1) {
+          errors.push(`第 ${idx + 1} 筆：answer 格式錯誤（可用 0~3 或 A~D）`);
+          return;
+        }
+        const category = normalizeCategory(raw.category, raw.part);
+        const part = inferPart(category, raw.part);
+        let rawId = String(raw.id || '').trim();
+        let id = rawId ? rawId.replace(/[^a-zA-Z0-9_-]/g, '_') : '';
+        if (!id || id.replace(/_/g, '').length === 0) {
+          id = `IMP-${hashString(prompt + '|' + opts.join('|')).toString(36).slice(0, 8)}`;
+        }
+        const normPrompt = questionKey({ prompt, passage: String(raw.passage || '') });
+        if (existingPrompts.has(normPrompt)) {
+          skippedDup++;
+          return;
+        }
+        // AI 常重複使用同一組編號；編號相同但題目不同時改發新編號，避免整批被當成重複
+        if (existingIds.has(id)) id = `${id}-${hashString(normPrompt).toString(36)}`;
+        if (existingIds.has(id)) { skippedDup++; return; }
+        const item = {
+          id,
+          part,
+          category,
+          prompt,
+          options: opts,
+          answer: ans,
+          zh: String(raw.zh || raw.translation || '（未提供中譯）').trim(),
+          explanation: String(raw.explanation || raw.explain || '（未提供詳解）').trim(),
+          _source: sourceLabel,
+          _addedAt: new Date().toISOString()
+        };
+        if (raw.passage && String(raw.passage).trim()) {
+          item.passage = String(raw.passage).trim();
+        }
+        if (Array.isArray(raw.optionsZh) && raw.optionsZh.length === opts.length) {
+          item.optionsZh = raw.optionsZh.map(x => String(x));
+        }
+        if (raw.gen) {
+          item.gen = true;
+          if (raw.hint) item.hint = String(raw.hint);
+          if (raw.showOptions) item.showOptions = true;
+          item.sourceUrl = String(raw.sourceUrl || '');
+          item.sourceName = String(raw.sourceName || '');
+          item.license = String(raw.license || '');
+        }
+
+        state.customQuestions.push(item);
+        existingIds.add(id);
+        existingPrompts.add(normPrompt);
+        added++;
+      });
+
+      if (added > 0) { pruneGenerated(); saveState(); }
+      return { total: rawList.length, added, skippedDup, errors };
+    }
+
+    // 手機瀏覽器空間有限：抓來的題目最多留 1000 題，先清「做過且不在錯題本」的舊題
+    function pruneGenerated(limit = 1000) {
+      let over = state.customQuestions.filter(q => q.gen).length - limit;
+      if (over <= 0) return;
+      const inUse = new Set([...(state.dailySession?.qIds || []), ...(activeSession?.qIds || [])]);
+      state.customQuestions = state.customQuestions.filter(q => {
+        if (over > 0 && q.gen && state.seenIds[q.id] && !state.mistakes[q.id] && !inUse.has(q.id)) { over--; return false; }
+        return true;
+      });
+    }
+
+    // =====================================================
+    // 網路抓題引擎介面（引擎本體在 web-engine.js）
+    // =====================================================
+    let crawling = false;
+    let crawlStop = false;
+    let toTradPromise = null;
+
+    // Tatoeba 中譯多為簡體，第一次抓題時才載入 OpenCC 轉成台灣用字
+    function loadToTrad() {
+      if (!toTradPromise) {
+        toTradPromise = new Promise(resolve => {
+          const el = document.createElement('script');
+          el.src = './opencc-cn2t.js';
+          el.onload = () => { try { resolve(OpenCC.Converter({ from: 'cn', to: 'twp' })); } catch (e) { resolve(null); } };
+          el.onerror = () => { toTradPromise = null; resolve(null); };
+          document.head.appendChild(el);
+        });
+      }
+      return toTradPromise;
+    }
+
+    function saveWebConfig() {
+      const cats = [...document.querySelectorAll('#web-cats input:checked')].map(x => x.value);
+      if (!cats.length) { showToast('至少要選一種題型'); renderBank(); return; }
+      Object.assign(state.webConfig, {
+        cats,
+        count: Number(document.getElementById('web-count').value),
+        threshold: Number(document.getElementById('web-threshold').value)
+      });
+      saveState();
+    }
+
+    function stopCrawl() { crawlStop = true; }
+
+    async function crawlWeb(manual) {
+      if (crawling) return;
+      if (typeof WebEngine === 'undefined') {
+        if (manual) showStatusBox('web-result-box', '找不到 web-engine.js，請確認它和 index.html 放在同一層資料夾。', 'err');
+        return;
+      }
+      if (navigator.onLine === false) {
+        if (manual) showStatusBox('web-result-box', '目前沒有網路，連線後再試。', 'warn');
+        return;
+      }
+      crawling = true;
+      crawlStop = false;
+      const btn = document.getElementById('btn-web-crawl');
+      const stopBtn = document.getElementById('btn-web-stop');
+      btn.disabled = true;
+      stopBtn.style.display = 'inline-flex';
+      showStatusBox('web-result-box', '準備中…');
+      try {
+        const toTrad = await loadToTrad();
+        const seen = new Set(state.blocked || []);
+        getAllQuestions().forEach(q => { seen.add(questionKey(q)); seen.add((q.prompt || '').toLowerCase()); });
+        (state.blocked || []).forEach(k => seen.add(k.slice(k.lastIndexOf('|') + 1)));
+        const { questions, stat } = await WebEngine.crawl({
+          count: state.webConfig.count, cats: state.webConfig.cats, seen, toTrad,
+          shouldStop: () => crawlStop,
+          onProgress: p => { btn.textContent = `抓題中 ${p.done}/${p.count}`; showStatusBox('web-result-box', `已出 ${p.done} / ${p.count} 題，篩過 ${p.scanned} 句…`); }
+        });
+        const r = mergeImportedQuestions(questions, '網路抓題');
+        const byCat = Object.entries(CATEGORY_META).map(([k, m]) => [m.name, questions.filter(q => q.category === k).length]).filter(x => x[1]).map(x => `${x[0]} ${x[1]}`).join('、');
+        if (r.added) {
+          showStatusBox('web-result-box', `新增 ${r.added} 題（${byCat}）。篩過 ${stat.scanned} 句${stat.failed ? `，${stat.failed} 次連線失敗` : ''}。${toTrad ? '' : '\n繁體轉換檔沒載入，部分中譯會是簡體。'}`, 'ok');
+          showToast(`網路抓題完成，新增 ${r.added} 題`);
+        } else {
+          showStatusBox('web-result-box', stat.failed ? `沒有抓到題目：連線失敗（${stat.lastError}）。請檢查網路後再試。` : '這次沒有抓到符合條件的新題，再按一次會換一批字詞。', stat.failed ? 'err' : 'warn');
+        }
+      } catch (e) {
+        showStatusBox('web-result-box', `抓題失敗：${e.message}`, 'err');
+      } finally {
+        crawling = false;
+        btn.disabled = false;
+        btn.textContent = '開始抓題';
+        stopBtn.style.display = 'none';
+        renderDashboard();
+        renderBank();
+      }
+    }
+
+    function autoTopUp() {
+      const c = state.webConfig;
+      if (!c.threshold || getUnseenQuestions().length >= c.threshold) return;
+      if (c.lastAutoAt && Date.now() - new Date(c.lastAutoAt).getTime() < 3600 * 1000) return;
+      c.lastAutoAt = new Date().toISOString();
+      saveState();
+      crawlWeb(false);
+    }
+
+    function deleteQuestion(qId) {
+      const q = getQuestion(qId);
+      if (!q || !q._source) return;
+      state.blocked = [...(state.blocked || []), questionKey(q)].slice(-500);
+      state.customQuestions = state.customQuestions.filter(x => x.id !== qId);
+      delete state.mistakes[qId];
+      [activeSession, state.dailySession].forEach(s => { if (s) s.qIds = s.qIds.filter(id => id !== qId); });
+      saveState();
+      renderQuiz();
+      renderDashboard();
+      showToast('已刪除，之後不會再抓回這題');
+    }
+
+    function showStatusBox(elId, msg, level = '') {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      el.style.display = 'block';
+      el.className = `sync-status ${level}`;
+      el.textContent = msg;
+    }
+
+    // =====================================================
+    // Remote Network Feed Auto-Fetch Engine
+    // =====================================================
+    function shouldAutoSyncNow() {
+      const cfg = state.feedConfig;
+      if (!cfg.autoEnabled || !cfg.urls.length) return false;
+      if (cfg.interval === 'always' || !cfg.lastSyncAt) return true;
+      const elapsedMs = Date.now() - new Date(cfg.lastSyncAt).getTime();
+      if (cfg.interval === '6h') return elapsedMs >= 6 * 3600 * 1000;
+      if (cfg.interval === '24h') return elapsedMs >= 24 * 3600 * 1000;
+      return true;
+    }
+
+    async function syncAllFeeds(manual = false) {
+      const urls = (state.feedConfig.urls || []).map(u => String(u).trim()).filter(Boolean);
+      if (!urls.length) {
+        if (manual) showToast('請先新增至少一個題庫來源網址');
+        return;
+      }
+
+      const btn = document.getElementById('btn-sync-now');
+      if (btn) { btn.disabled = true; btn.textContent = '抓取中...'; }
+
+      let totalAdded = 0;
+      let totalDup = 0;
+      let okSources = 0;
+      const failMsgs = [];
+
+      for (const url of urls) {
+        if (location.protocol === 'file:' && !/^https?:/.test(url)) {
+          failMsgs.push(`${url}：直接點開檔案時瀏覽器不允許讀取，請部署後使用，或用「③」上傳這個檔案`);
+          continue;
+        }
+        try {
+          const fetchUrl = url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now();
+          const res = await fetch(fetchUrl, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const text = await res.text();
+          const parsed = extractJsonFromText(text);
+          const arr = extractQuestionsArray(parsed);
+          if (!arr) throw new Error('JSON 格式不含題目陣列');
+          const r = mergeImportedQuestions(arr, url);
+          totalAdded += r.added;
+          totalDup += r.skippedDup;
+          okSources++;
+          if (r.errors.length) {
+            failMsgs.push(`${url}：略過 ${r.errors.length} 筆格式錯誤`);
+          }
+        } catch (err) {
+          failMsgs.push(`${url}：抓取失敗（${err.message || '網路或 CORS 阻擋'}）`);
+        }
+      }
+
+      const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
+      state.feedConfig.lastSyncAt = new Date().toISOString();
+
+      if (okSources > 0 && failMsgs.length === 0) {
+        state.feedConfig.lastSyncLevel = 'ok';
+        state.feedConfig.lastSyncMsg = `✅ 已於 ${nowStr} 同步 ${okSources} 個來源：新增 ${totalAdded} 題（重複略過 ${totalDup} 題）。目前共 ${getAllQuestions().length} 題。`;
+        if (manual || totalAdded > 0) showToast(totalAdded > 0 ? `已從網路抓回 ${totalAdded} 題新題目！` : '網路題庫已是最新，無重複新增');
+      } else if (okSources > 0) {
+        state.feedConfig.lastSyncLevel = 'warn';
+        state.feedConfig.lastSyncMsg = `⚠️ 已於 ${nowStr} 部分同步成功（新增 ${totalAdded} 題，略過重複 ${totalDup} 題）：\n${failMsgs.join('\n')}`;
+        if (manual) showToast(`部分成功，新增 ${totalAdded} 題`);
+      } else {
+        state.feedConfig.lastSyncLevel = 'err';
+        state.feedConfig.lastSyncMsg = `❌ ${nowStr} 同步失敗：\n${failMsgs.join('\n')}\n（請確認網址公開可存取、支援 HTTPS 與 CORS）`;
+        if (manual) showToast('網路抓題失敗，請查看「題庫」頁訊息');
+      }
+
+      saveState();
+      if (btn) { btn.disabled = false; btn.textContent = '🌐 立即抓取全部來源'; }
+      renderDashboard();
+      renderBank();
+    }
+
+    function saveFeedSettings() {
+      state.feedConfig.autoEnabled = document.getElementById('feed-auto-enabled').checked;
+      state.feedConfig.interval = document.getElementById('feed-interval').value;
+      saveState();
+      showToast('已更新自動抓題設定');
+    }
+
+    function addFeedUrl() {
+      const input = document.getElementById('new-feed-url');
+      const url = (input.value || '').trim()
+        .replace(/^https:\/\/github\.com\/([^/]+\/[^/]+)\/blob\//, 'https://raw.githubusercontent.com/$1/')
+        .replace(/^https:\/\/gist\.github\.com\/([^/]+\/[0-9a-f]+)\/?$/, 'https://gist.githubusercontent.com/$1/raw');
+      if (!url) return showToast('請先輸入題庫網址');
+      if (!url.startsWith('https://') && !url.startsWith('http://') && !url.startsWith('./')) {
+        return showToast('網址須以 https://、http:// 或 ./ 開頭');
+      }
+      if (state.feedConfig.urls.includes(url)) {
+        return showToast('這個來源已經在清單中');
+      }
+      state.feedConfig.urls.push(url);
+      input.value = '';
+      saveState();
+      renderBank();
+      showToast('已新增來源！點「立即抓取」即可測試');
+    }
+
+    function removeFeedUrl(idx) {
+      state.feedConfig.urls.splice(idx, 1);
+      saveState();
+      renderBank();
+    }
+
+    function restoreDefaultFeed() {
+      if (!state.feedConfig.urls.includes(DEFAULT_FEED_URL)) {
+        state.feedConfig.urls.unshift(DEFAULT_FEED_URL);
+        saveState();
+        renderBank();
+        showToast('已加回預設 ./questions.json');
+      } else {
+        showToast('預設來源已在清單中');
+      }
+    }
+
+    // =====================================================
+    // Manual Import & Templates
+    // =====================================================
+    function handleQuestionFileImport(ev) {
+      const file = ev.target.files[0];
+      ev.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        processImportRawText(reader.result, `檔案：${file.name}`);
+      };
+      reader.readAsText(file);
+    }
+
+    function handlePasteImport() {
+      const txt = (document.getElementById('paste-json-input').value || '').trim();
+      if (!txt) return showToast('請先貼上題目');
+      processImportRawText(txt, '手動貼上');
+    }
+
+    function processImportRawText(text, sourceLabel) {
+      try {
+        let arr = null;
+        let textErrors = [];
+        const isJson = /^\s*(```|\[\s*\{|\{)/.test(text);
+        if (isJson || /"(prompt|question)"\s*:/.test(text)) {
+          arr = extractQuestionsArray(extractJsonFromText(text));
+          if (!arr) throw new Error('JSON 內找不到題目陣列');
+        } else {
+          const t = WebEngine.parseText(text);
+          arr = t.questions;
+          textErrors = t.errors;
+        }
+        const r = mergeImportedQuestions(arr, sourceLabel);
+        r.errors.push(...textErrors);
+        r.total += textErrors.length;
+        const lines = [
+          `匯入完成（來源：${sourceLabel}）：共讀取 ${r.total} 筆`,
+          `• 成功新增：${r.added} 題｜重複略過：${r.skippedDup} 題｜格式錯誤：${r.errors.length} 題`
+        ];
+        if (r.errors.length) lines.push('錯誤明細：\n' + r.errors.slice(0, 5).join('\n'));
+        showStatusBox('import-result-box', lines.join('\n'), r.errors.length ? 'warn' : 'ok');
+        showToast(r.added > 0 ? `成功匯入 ${r.added} 題新題目！` : `未新增新題（重複 ${r.skippedDup} 題）`);
+        if (r.added > 0) document.getElementById('paste-json-input').value = '';
+        renderDashboard();
+        renderBank();
+      } catch (e) {
+        showStatusBox('import-result-box', `無法讀取：${e.message}\n若貼的是 JSON，請檢查逗號、引號是否完整。`, 'err');
+      }
+    }
+
+    function downloadTemplateJson() {
+      const sample = {
+        name: "我的自訂多益 700 擴充題庫",
+        version: todayKey(),
+        questions: [
+          {
+            id: "MY001",
+            part: "Part 5",
+            category: "grammar",
+            prompt: "The proposal must be finalized ______ Friday so that legal can review it.",
+            options: ["A. until", "B. by", "C. during", "D. since"],
+            answer: 1,
+            zh: "提案必須在週五前定案，以便法務部門審閱。",
+            explanation: "表達截止期限前完成單次動作使用 by。"
+          },
+          {
+            id: "MY002",
+            part: "Part 2",
+            category: "listening",
+            prompt: "When will the new shuttle bus schedule take effect?",
+            options: ["A. Starting next Monday.", "B. At the south exit.", "C. About twenty passengers."],
+            answer: 0,
+            zh: "新的接駁巴士時刻表什麼時候開始生效？",
+            optionsZh: ["A. 從下週一開始。", "B. 在南出口。", "C. 大約二十位乘客。"],
+            explanation: "When 詢問時間，A 直接回覆生效日期。"
+          }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(sample, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `toeic700-template-${todayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('已下載範例 JSON 範本');
+    }
+
+    function exportCustomBank() {
+      if (!state.customQuestions.length) return showToast('目前還沒有已匯入或抓回的擴充題目');
+      const payload = {
+        name: "多益 700 個人擴充題庫匯出",
+        exportedAt: new Date().toISOString(),
+        questions: state.customQuestions
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `toeic700-custom-bank-${todayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast(`已匯出 ${state.customQuestions.length} 題擴充題庫`);
+    }
+
+    function copyAiPrompt() {
+      const promptText = `請為我生成 20 題全新、符合多益 700 分難度的商業英語練習題（不可重複常見例句），請「只輸出純 JSON 陣列」，不要加任何多餘說明文字，格式必須完全符合以下欄位：
+[
+  {
+    "id": "PACK1_01",
+    "part": "Part 5",
+    "category": "grammar",
+    "prompt": "英文題目...",
+    "options": ["A. ...", "B. ...", "C. ...", "D. ..."],
+    "answer": 0,
+    "zh": "繁體中文翻譯",
+    "explanation": "繁體中文詳解（若提到選項字母需與實際答案一致）"
+  }
+]
+規定：
+1. category 僅能使用：listening / grammar / pos / vocab / reading
+2. listening（Part 2）放 3 個選項（A/B/C）並加上 optionsZh 陣列；其餘放 4 個選項（A/B/C/D）
+3. reading（Part 6/7）請加上 passage 欄位放英文短文
+4. answer 請填 0～3 數字索引（0=A, 1=B, 2=C, 3=D），且答案平均分散不要全填同一字母
+5. 題目涵蓋：聽力 4 題、文法 5 題、詞性 4 題、字彙 4 題、閱讀 3 題`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(promptText).then(() => showToast('已複製出題提示詞！貼給 AI 即可產生可匯入 JSON')).catch(() => {
+          document.getElementById('paste-json-input').value = promptText;
+          showToast('已把提示詞放到輸入框，請手動全選複製');
+        });
+      } else {
+        document.getElementById('paste-json-input').value = promptText;
+        showToast('已把提示詞放到輸入框，請手動全選複製');
+      }
+    }
+
+    function clearCustomQuestions() {
+      if (!state.customQuestions.length) return showToast('目前沒有擴充題庫可清除');
+      if (!confirm(`確定要清除全部 ${state.customQuestions.length} 題已匯入／抓取的擴充題嗎？（內建題目與歷史統計會保留）`)) return;
+      state.customQuestions = [];
+      saveState();
+      renderDashboard();
+      renderBank();
+      showToast('已清除擴充題庫');
+    }
+
+    // =====================================================
+    // Optional AI API Generator (BYOK OpenAI-Compatible)
+    // =====================================================
+    function saveAiConfig() {
+      state.aiConfig.endpoint = document.getElementById('ai-endpoint').value.trim();
+      state.aiConfig.model = document.getElementById('ai-model').value.trim();
+      state.aiConfig.apiKey = document.getElementById('ai-key').value.trim();
+      state.aiConfig.count = Number(document.getElementById('ai-count').value) || 10;
+      state.aiConfig.category = document.getElementById('ai-cat').value || 'mixed';
+      saveState();
+    }
+
+    function toggleAiKeyVisibility() {
+      const el = document.getElementById('ai-key');
+      el.type = el.type === 'password' ? 'text' : 'password';
+    }
+
+    function clearAiKey() {
+      state.aiConfig.apiKey = '';
+      document.getElementById('ai-key').value = '';
+      saveState();
+      showToast('已清除本機 API 金鑰');
+    }
+
+    async function generateViaAiApi() {
+      saveAiConfig();
+      const { endpoint, model, apiKey, count, category } = state.aiConfig;
+      if (!endpoint || !model || !apiKey) {
+        showStatusBox('ai-result-box', '請先填妥 API Endpoint、Model 名稱與 API Key。', 'warn');
+        return;
+      }
+
+      const btn = document.getElementById('btn-ai-gen');
+      btn.disabled = true;
+      btn.textContent = '生成中...';
+      showStatusBox('ai-result-box', `正在連線生成 ${count} 題新多益題目，請稍候...`, '');
+
+      const catRule = category === 'mixed'
+        ? '平均涵蓋 listening, grammar, pos, vocab, reading 五類'
+        : `全部聚焦於 ${category} 題型`;
+
+      const sysPrompt = 'You are a TOEIC exam writer. Output ONLY a valid JSON array with no markdown commentary.';
+      const userPrompt = `請生成 ${count} 題全新、符合多益 700 分難度的商業英語題目，${catRule}。
+格式要求（純 JSON 陣列）：
+[{"id":"AI_${Date.now()}_1","part":"Part 5","category":"grammar","prompt":"...","options":["A. ...","B. ...","C. ...","D. ..."],"answer":0,"zh":"繁體中文翻譯","explanation":"繁體中文詳解"}]
+listening 用 Part 2、3 個選項並附 optionsZh；reading 用 Part 6 或 Part 7 並附 passage。answer 為 0~3 數字索引，分散答案避免集中。`;
+
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${apiKey}`
+          },
+          body: JSON.stringify({
+            model,
+            temperature: 0.7,
+            messages: [
+              { role: 'system', content: sysPrompt },
+              { role: 'user', content: userPrompt }
+            ]
+          })
+        });
+        if (!res.ok) {
+          const errText = await res.text().catch(() => '');
+          throw new Error(`HTTP ${res.status} ${errText.slice(0, 120)}`);
+        }
+        const data = await res.json();
+        const content = data?.choices?.[0]?.message?.content;
+        if (!content) throw new Error('回應格式非 OpenAI Chat Completions 相容結構');
+        const parsed = extractJsonFromText(content);
+        const arr = extractQuestionsArray(parsed);
+        if (!arr) throw new Error('模型未回傳有效的 JSON 題目陣列');
+        const r = mergeImportedQuestions(arr, 'AI即時出題');
+        showStatusBox(
+          'ai-result-box',
+          `✅ AI 生成完成！新增 ${r.added} 題新題目（重複 ${r.skippedDup} 題，格式錯誤 ${r.errors.length} 題）。`,
+          r.added > 0 ? 'ok' : 'warn'
+        );
+        showToast(`AI 成功新增 ${r.added} 題！`);
+        renderDashboard();
+        renderBank();
+      } catch (err) {
+        showStatusBox(
+          'ai-result-box',
+          `❌ 生成失敗：${err.message}\n若為 Failed to fetch，通常是該 API 服務商不允許瀏覽器端 CORS 直連，建議改用上方「① 網路抓題出題」或「③ 貼上題目匯入」。`,
+          'err'
+        );
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '✨ 立即連網生成新題';
+      }
+    }
+
+    // =====================================================
+    // Audio, Speech & Toast Helpers
+    // =====================================================
+    function playBeep(freq = 660, duration = 0.14) {
+      if (!state.settings.soundOn) return;
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.value = freq;
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    function speakText(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('此瀏覽器不支援語音朗讀，請切換靜音純閱讀模式');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'en-US';
+        u.rate = Number(state.settings.speechRate) || 1;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
+    }
+
+    function speakQuestion(qId, includeOptions) {
+      const q = getQuestion(qId);
+      if (!q) return;
+      const text = includeOptions ? `${q.prompt}. ${q.options.join('. ')}` : q.prompt;
+      speakText(text);
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.remove('show'), 2800);
+    }
+
+    // =====================================================
+    // Dashboard & Metrics
+    // =====================================================
+    function getTotals() {
+      let total = 0, correct = 0;
+      Object.values(state.catStats).forEach(s => {
+        total += s.total || 0;
+        correct += s.correct || 0;
+      });
+      return { total, correct, acc: total ? Math.round((correct / total) * 100) : 0 };
+    }
+
+    function estimateToeicScore() {
+      // 只看最近 100 題（不含網路抓題，難度不同），才反映得出進步
+      const rec = (state.recent || []).slice(-100);
+      const t = getTotals();
+      const total = rec.length >= 20 ? rec.length : t.total;
+      const acc = rec.length >= 20 ? rec.reduce((x, y) => x + y, 0) / rec.length * 100 : t.acc;
+      if (total === 0) return null;
+      const base = 280 + (acc / 100) * 630;
+      const confidenceAdj = Math.min(1, total / 40);
+      const est = Math.round((base * confidenceAdj + 480 * (1 - confidenceAdj)) / 5) * 5;
+      return Math.max(250, Math.min(990, est));
+    }
+
+    function calcStreak() {
+      const target = Number(state.settings.dailyTarget) || 20;
+      let streak = 0;
+      const todayRec = state.history[todayKey()];
+      let startOffset = (todayRec && todayRec.count >= target) ? 0 : -1;
+      for (let i = startOffset; i >= -365; i--) {
+        const rec = state.history[todayKey(i)];
+        if (rec && rec.count >= target) streak++;
+        else break;
+      }
+      return streak;
+    }
+
+    function renderDashboard() {
+      const target = Number(state.settings.dailyTarget) || 20;
+      const goalScore = Number(state.settings.goalScore) || 700;
+      const todayRec = state.history[todayKey()] || { count: 0, correct: 0 };
+      const totals = getTotals();
+      const est = estimateToeicScore();
+      const streak = calcStreak();
+      const allQs = getAllQuestions();
+      const unseenCount = getUnseenQuestions().length;
+      const mistakeCount = Object.keys(state.mistakes).filter(id => !!getQuestion(id)).length;
+
+      document.getElementById('goal-score-label').textContent = goalScore;
+      document.getElementById('header-sub').textContent = `每日 ${target} 題・題庫 ${allQs.length} 題`;
+
+      const estEl = document.getElementById('est-score');
+      const gapEl = document.getElementById('score-gap-text');
+      if (est === null) {
+        estEl.textContent = '--';
+        gapEl.innerHTML = '尚無作答紀錄，完成幾題後立即估算您的落點！';
+      } else {
+        estEl.textContent = est;
+        const diff = goalScore - est;
+        if (diff > 0) {
+          gapEl.innerHTML = `距離 ${goalScore} 分還差 <strong>${diff} 分</strong>，持續補強最弱題型！`;
+        } else {
+          gapEl.innerHTML = `太強了！目前預估已超越目標 <strong>+${Math.abs(diff)} 分</strong>，維持穩定度！`;
+        }
+      }
+
+      const pct = Math.min(1, todayRec.count / target);
+      const circ = 2 * Math.PI * 52;
+      document.getElementById('today-ring').style.strokeDashoffset = circ * (1 - pct);
+      document.getElementById('ring-count').textContent = `${todayRec.count}/${target}`;
+
+      document.getElementById('stat-streak').textContent = streak;
+      document.getElementById('stat-streak-hint').textContent = todayRec.count >= target ? '今日打卡已達成！' : `今日再做 ${Math.max(0, target - todayRec.count)} 題延續`;
+      document.getElementById('stat-pool-total').textContent = allQs.length;
+      document.getElementById('stat-unseen').textContent = unseenCount;
+      document.getElementById('stat-pool-hint').textContent = state.customQuestions.length > 0
+        ? `含擴充 ${state.customQuestions.length} 題`
+        : '到「題庫」抓新題';
+      document.getElementById('stat-total').textContent = totals.total;
+      document.getElementById('stat-acc').textContent = totals.acc;
+      document.getElementById('stat-mistakes').textContent = mistakeCount;
+      document.getElementById('stat-due').textContent = `今日到期 ${Object.keys(state.mistakes).filter(id => getQuestion(id) && isDue(id)).length} 題`;
+
+      const badge = document.getElementById('nav-mistake-badge');
+      badge.textContent = mistakeCount;
+      badge.style.display = mistakeCount > 0 ? 'inline-block' : 'none';
+
+      // Calendar 28 days
+      const calEl = document.getElementById('calendar-grid');
+      calEl.innerHTML = '';
+      for (let i = -27; i <= 0; i++) {
+        const key = todayKey(i);
+        const rec = state.history[key];
+        const count = rec ? rec.count : 0;
+        const cls = ['cal-day'];
+        if (count >= target) cls.push('full');
+        else if (count > 0) cls.push('partial');
+        if (i === 0) cls.push('today');
+        const div = document.createElement('div');
+        div.className = cls.join(' ');
+        div.title = `${key}：完成 ${count} 題`;
+        div.innerHTML = `<span>${key.slice(8)}</span>${count ? `<span class="cnt">${count}</span>` : ''}`;
+        calEl.appendChild(div);
+      }
+
+      // Weakness bars
+      const barsEl = document.getElementById('weakness-bars');
+      barsEl.innerHTML = '';
+      let weakest = null;
+      Object.entries(CATEGORY_META).forEach(([cat, meta]) => {
+        const s = state.catStats[cat] || { total: 0, correct: 0 };
+        const rate = s.total ? Math.round((s.correct / s.total) * 100) : 0;
+        if (s.total > 0 && (!weakest || rate < weakest.rate)) {
+          weakest = { name: meta.name, rate };
+        }
+        const fillCls = s.total === 0 ? '' : (rate < 60 ? 'weak' : (rate < 78 ? 'mid' : ''));
+        const row = document.createElement('div');
+        row.className = 'bar-row';
+        row.innerHTML = `
+          <div class="bar-head">
+            <span>${meta.name}</span>
+            <span>${s.total ? `${rate}% (${s.correct}/${s.total})` : '尚無數據'}</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill ${fillCls}" style="width:${s.total ? rate : 0}%;"></div>
+          </div>
+        `;
+        barsEl.appendChild(row);
+      });
+      document.getElementById('weakest-label').textContent = weakest ? `最弱：${weakest.name} (${weakest.rate}%)` : '尚無作答';
+
+      renderNudgeBanner();
+    }
+
+    function renderBank() {
+      const allQs = getAllQuestions();
+      const unseen = getUnseenQuestions().length;
+      const customCnt = state.customQuestions.length;
+      document.getElementById('bank-summary-label').textContent = `總計 ${allQs.length} 題（內建 ${QUESTION_BANK.length} ＋ 擴充 ${customCnt}｜未做 ${unseen}）`;
+
+      const counts = { listening: 0, grammar: 0, pos: 0, vocab: 0, reading: 0 };
+      allQs.forEach(q => { counts[q.category] = (counts[q.category] || 0) + 1; });
+      document.getElementById('bank-cat-pills').innerHTML = Object.entries(CATEGORY_META)
+        .map(([k, m]) => `<span class="cat-pill">${m.name}：${counts[k] || 0}</span>`).join('');
+
+      const syncBox = document.getElementById('global-sync-status');
+      syncBox.className = `sync-status ${state.feedConfig.lastSyncLevel || ''}`;
+      syncBox.textContent = state.feedConfig.lastSyncMsg || '尚未執行網路同步（部署至 HTTPS 後開啟 App 會自動抓取）。';
+
+      document.getElementById('feed-auto-enabled').checked = !!state.feedConfig.autoEnabled;
+      document.getElementById('feed-interval').value = state.feedConfig.interval || 'always';
+
+      document.querySelectorAll('#web-cats input').forEach(x => { x.checked = state.webConfig.cats.includes(x.value); });
+      document.getElementById('web-count').value = String(state.webConfig.count);
+      document.getElementById('web-threshold').value = String(state.webConfig.threshold);
+
+      const listEl = document.getElementById('feed-list');
+      if (!state.feedConfig.urls.length) {
+        listEl.innerHTML = `<div class="small-note" style="margin:6px 0;">目前未設定任何遠端題庫網址。</div>`;
+      } else {
+        listEl.innerHTML = state.feedConfig.urls.map((u, i) => `
+          <div class="feed-item">
+            <span class="url">${escapeHtml(u)}</span>
+            <button class="btn btn-outline btn-sm" onclick="removeFeedUrl(${i})">移除</button>
+          </div>
+        `).join('');
+      }
+
+      document.getElementById('ai-endpoint').value = state.aiConfig.endpoint || '';
+      document.getElementById('ai-model').value = state.aiConfig.model || '';
+      document.getElementById('ai-key').value = state.aiConfig.apiKey || '';
+      document.getElementById('ai-count').value = String(state.aiConfig.count || 10);
+      document.getElementById('ai-cat').value = state.aiConfig.category || 'mixed';
+    }
+
+    function getDeadlineRemainingMs() {
+      const [hh, mm] = (state.settings.deadline || '22:00').split(':').map(Number);
+      const now = new Date();
+      const target = new Date();
+      target.setHours(hh || 22, mm || 0, 0, 0);
+      return target - now;
+    }
+
+    function formatMs(ms) {
+      const abs = Math.max(0, Math.floor(Math.abs(ms) / 1000));
+      const h = String(Math.floor(abs / 3600)).padStart(2, '0');
+      const m = String(Math.floor((abs % 3600) / 60)).padStart(2, '0');
+      const s = String(abs % 60).padStart(2, '0');
+      return `${h}:${m}:${s}`;
+    }
+
+    function renderNudgeBanner() {
+      const target = Number(state.settings.dailyTarget) || 20;
+      const done = (state.history[todayKey()] || { count: 0 }).count;
+      const left = Math.max(0, target - done);
+      const p = PERSONAS[state.settings.persona] || PERSONAS.gentle;
+      const remMs = getDeadlineRemainingMs();
+
+      const pill = document.getElementById('countdown-pill');
+      const cText = document.getElementById('countdown-text');
+      const banner = document.getElementById('nudge-banner');
+      const msg = document.getElementById('nudge-msg');
+
+      if (left === 0) {
+        cText.textContent = '已完成';
+        pill.classList.remove('urgent');
+        banner.className = 'nudge-banner done';
+        msg.textContent = p.bannerDone(target);
+      } else if (remMs <= 0) {
+        cText.textContent = `逾期 ${formatMs(remMs)}`;
+        pill.classList.add('urgent');
+        banner.className = 'nudge-banner danger';
+        msg.textContent = p.bannerUrgent(left);
+      } else if (remMs <= 2 * 3600 * 1000) {
+        cText.textContent = formatMs(remMs);
+        pill.classList.add('urgent');
+        banner.className = 'nudge-banner danger';
+        msg.textContent = p.bannerUrgent(left);
+      } else {
+        cText.textContent = formatMs(remMs);
+        pill.classList.remove('urgent');
+        banner.className = 'nudge-banner';
+        msg.textContent = p.bannerPending(left, target);
+      }
+    }
+
+    // =====================================================
+    // Quiz Rendering & Recording
+    // =====================================================
+    function setQuizMode(mode) {
+      // 測驗途中切回即時詳解會直接看到答案，先把已作答的記錄下來
+      if (mode === 'instant' && activeSession && !activeSession.submitted) {
+        activeSession.qIds.forEach(id => { if (activeSession.answers[id] !== undefined) recordAnswer(getQuestion(id), activeSession.answers[id]); });
+      }
+      state.settings.quizMode = mode;
+      saveState();
+      document.getElementById('mode-instant').classList.toggle('active', mode === 'instant');
+      document.getElementById('mode-exam').classList.toggle('active', mode === 'exam');
+      renderQuiz();
+    }
+
+    function recordAnswer(q, chosenIdx) {
+      if (!q) return;
+      if (activeSession) {
+        if (!activeSession.recorded) activeSession.recorded = {};
+        if (activeSession.recorded[q.id]) return;
+        activeSession.recorded[q.id] = true;
+      }
+      const isCorrect = chosenIdx === q.answer;
+      const tk = todayKey();
+
+      if (!state.seenIds) state.seenIds = {};
+      state.seenIds[q.id] = (state.seenIds[q.id] || 0) + 1;
+
+      if (!state.history[tk]) state.history[tk] = { count: 0, correct: 0 };
+      state.history[tk].count += 1;
+      if (isCorrect) state.history[tk].correct += 1;
+
+      if (!state.catStats[q.category]) state.catStats[q.category] = { total: 0, correct: 0 };
+      state.catStats[q.category].total += 1;
+      if (isCorrect) state.catStats[q.category].correct += 1;
+
+      if (!q.gen) state.recent = [...(state.recent || []), isCorrect ? 1 : 0].slice(-200);
+
+      // 間隔複習：答錯隔天再考；答對依 3、7 天拉長，累積 3 個不同日子答對才移出
+      const prev = state.mistakes[q.id];
+      if (!isCorrect) {
+        state.mistakes[q.id] = { wrongCount: ((prev && prev.wrongCount) || 0) + 1, lastAt: new Date().toISOString(), box: 0, dueAt: todayKey(1), okDay: null };
+      } else if (prev && prev.okDay !== tk && (prev.lastAt || '').slice(0, 10) !== new Date().toISOString().slice(0, 10)) {
+        const box = (prev.box || 0) + 1;
+        if (box >= 3) delete state.mistakes[q.id];
+        else state.mistakes[q.id] = { ...prev, box, okDay: tk, dueAt: todayKey(box === 1 ? 3 : 7) };
+      }
+
+      saveState();
+    }
+
+    function answerQuestion(qId, idx) {
+      const s = activeSession;
+      if (!s) return;
+      const q = getQuestion(qId);
+      if (!q) return;
+
+      const mode = state.settings.quizMode;
+      if (mode === 'instant') {
+        if (s.answers[qId] !== undefined) return;
+        s.answers[qId] = idx;
+        recordAnswer(q, idx);
+        playBeep(idx === q.answer ? 784 : 260, idx === q.answer ? 0.12 : 0.22);
+      } else {
+        if (s.submitted) return;
+        s.answers[qId] = idx;
+      }
+      if (s.kind === 'daily') state.dailySession = s;
+      saveState();
+      renderQuiz();
+      renderDashboard();
+    }
+
+    function submitExam() {
+      const s = activeSession;
+      if (!s || s.submitted) return;
+      const validIds = s.qIds.filter(id => !!getQuestion(id));
+      const unanswered = validIds.filter(id => s.answers[id] === undefined).length;
+      if (unanswered > 0 && !confirm(`還有 ${unanswered} 題尚未作答，確定要直接交卷嗎？`)) return;
+
+      s.submitted = true;
+      validIds.forEach(id => {
+        if (s.answers[id] !== undefined) {
+          recordAnswer(getQuestion(id), s.answers[id]);
+        }
+      });
+      if (s.kind === 'daily') state.dailySession = s;
+      saveState();
+      playBeep(880, 0.2);
+      renderQuiz();
+      renderDashboard();
+    }
+
+    function moveCursor(delta) {
+      if (!activeSession) return;
+      const max = activeSession.qIds.length;
+      activeSession.cursor = Math.max(0, Math.min(max, activeSession.cursor + delta));
+      if (activeSession.kind === 'daily') state.dailySession = activeSession;
+      saveState();
+      renderQuiz();
+    }
+
+    function renderQuiz() {
+      ensureDailySession();
+      const s = activeSession;
+      s.qIds = (s.qIds || []).filter(id => !!getQuestion(id));
+      const mode = state.settings.quizMode;
+      document.getElementById('mode-instant').classList.toggle('active', mode === 'instant');
+      document.getElementById('mode-exam').classList.toggle('active', mode === 'exam');
+      document.getElementById('quiz-session-label').textContent = s.label;
+
+      const body = document.getElementById('quiz-body');
+      const total = s.qIds.length;
+
+      if (!total) {
+        body.innerHTML = `<div class="empty-state">這個題組目前沒有題目，請點下方重新抽題。<br><br><button class="btn btn-primary btn-sm" onclick="startUnseenPractice()">重新開始練習</button></div>`;
+        document.getElementById('quiz-src-tag').style.display = 'none';
+        return;
+      }
+
+      if (s.cursor >= total || (mode === 'exam' && s.submitted)) {
+        let correctCnt = 0;
+        let answeredCnt = 0;
+        s.qIds.forEach(id => {
+          const q = getQuestion(id);
+          if (!q) return;
+          if (s.answers[id] !== undefined) {
+            answeredCnt++;
+            if (s.answers[id] === q.answer) correctCnt++;
+          }
+        });
+        const pct = total ? Math.round((correctCnt / total) * 100) : 0;
+
+        document.getElementById('quiz-cat-tag').textContent = '結算報告';
+        document.getElementById('quiz-cat-tag').className = 'tag';
+        document.getElementById('quiz-src-tag').style.display = 'none';
+        document.getElementById('quiz-progress-label').textContent = `完成 ${answeredCnt} / ${total} 題`;
+        document.getElementById('quiz-progress-bar').style.width = '100%';
+
+        let rowsHtml = '';
+        s.qIds.forEach((id, i) => {
+          const q = getQuestion(id);
+          if (!q) return;
+          const ans = s.answers[id];
+          const ok = ans === q.answer;
+          rowsHtml += `
+            <div class="summary-list-item">
+              <div style="font-weight:700;">
+                ${i + 1}. ${ok ? '✅' : '❌'} <span class="muted">${escapeHtml(q.part)}</span> — ${escapeHtml(q.prompt)}
+              </div>
+              <div style="font-size:12.5px; margin-top:4px; color:#0f766e;">
+                正解：${escapeHtml(q.options[q.answer])} ${ans !== undefined && !ok ? `<span style="color:#e11d48;">（你選：${escapeHtml(q.options[ans])}）</span>` : ''}
+              </div>
+              <div style="font-size:12.5px; color:#475569; margin-top:2px;">${escapeHtml(q.explanation)}</div>
+            </div>
+          `;
+        });
+
+        body.innerHTML = `
+          <div style="text-align:center; padding:12px 0 18px;">
+            <div style="font-size:44px;">${pct >= 75 ? '🎉' : pct >= 55 ? '💪' : '🔥'}</div>
+            <h2 style="justify-content:center; font-size:22px; margin:6px 0;">本次正確率 ${pct}%（${correctCnt} / ${total}）</h2>
+            <p class="muted" style="margin:0 0 14px;">${pct >= 75 ? '已達多益 700 分水準，表現穩定！' : '已自動將錯題收錄至錯題本，重練一遍立刻見效！'}</p>
+            <div class="btn-group" style="justify-content:center;">
+              <button class="btn btn-primary" onclick="startUnseenPractice()">再練未做新題</button>
+              <button class="btn btn-outline" onclick="switchTab('bank')">去題庫抓新題</button>
+              <button class="btn btn-outline" onclick="switchTab('mistakes')">去錯題本複習</button>
+            </div>
+          </div>
+          <div style="margin-top:10px; border-top:1px solid var(--border); padding-top:10px;">
+            <h3 style="margin:0 0 8px; font-size:14.5px;">逐題解析回顧</h3>
+            ${rowsHtml}
+          </div>
+        `;
+        return;
+      }
+
+      const qId = s.qIds[s.cursor];
+      const q = getQuestion(qId);
+      const meta = CATEGORY_META[q.category] || { name: q.part, cls: '' };
+      const chosen = s.answers[qId];
+      const reveal = mode === 'instant' && chosen !== undefined;
+
+      document.getElementById('quiz-cat-tag').textContent = q.showOptions ? q.part : meta.name;
+      document.getElementById('quiz-cat-tag').className = `tag ${meta.cls}`;
+      const srcTag = document.getElementById('quiz-src-tag');
+      if (q._source) {
+        srcTag.style.display = 'inline-flex';
+        srcTag.textContent = q.gen ? '網路抓題' : q._source.startsWith('http') || q._source.startsWith('./') ? '網路題庫' : '擴充題';
+      } else {
+        srcTag.style.display = 'none';
+      }
+
+      document.getElementById('quiz-progress-label').textContent = `第 ${s.cursor + 1} / ${total} 題`;
+      document.getElementById('quiz-progress-bar').style.width = `${Math.round(((s.cursor + 1) / total) * 100)}%`;
+
+      let passageHtml = q.passage ? `<div class="passage-box">${escapeHtml(q.passage)}</div>` : '';
+      let audioHtml = '';
+      let promptHtml = '';
+
+      if (q.category === 'listening') {
+        audioHtml = `
+          <div class="audio-box">
+            <div>
+              <strong>🎧 ${q.showOptions ? '聽句子，選出正確意思' : 'Part 2 聽力題'}</strong>
+              <div class="small-note" style="margin:0;">${state.settings.silentMode ? '靜音純閱讀模式（已顯示文字）' : (q.showOptions ? '可重複播放' : '點擊播放題目與選項語音')}</div>
+            </div>
+            <div class="btn-group">
+              <button class="btn btn-primary btn-sm" onclick="speakQuestion('${escapeAttrJs(q.id)}', false)">▶ ${q.showOptions ? '播句子' : '播題目'}</button>
+              ${q.showOptions ? '' : `<button class="btn btn-outline btn-sm" onclick="speakQuestion('${escapeAttrJs(q.id)}', true)">🔊 連播選項</button>`}
+            </div>
+          </div>
+        `;
+        if (state.settings.silentMode || reveal) {
+          promptHtml = `<p class="q-prompt">${escapeHtml(q.prompt)}</p>`;
+        } else {
+          promptHtml = `<p class="q-prompt" style="color:#64748b; font-size:15px;">（聽力作答中，點擊「播題目」作答，或在設定切換靜音純閱讀）</p>`;
+        }
+      } else {
+        promptHtml = `<p class="q-prompt">${escapeHtml(q.prompt)}</p>`;
+      }
+
+      if (q.hint && !reveal) promptHtml += `<div class="hint-box"><strong>句意：</strong>${escapeHtml(q.hint)}</div>`;
+
+      const optsHtml = q.options.map((opt, idx) => {
+        const classes = ['opt-btn'];
+        if (reveal) {
+          if (idx === q.answer) classes.push('correct');
+          else if (idx === chosen) classes.push('wrong');
+        } else if (chosen === idx) {
+          classes.push('selected');
+        }
+        const labelText = (q.category === 'listening' && !q.showOptions && !state.settings.silentMode && !reveal)
+          ? `選項 ${['A', 'B', 'C', 'D'][idx]}`
+          : escapeHtml(opt);
+        return `<button class="${classes.join(' ')}" ${reveal ? 'disabled' : ''} onclick="answerQuestion('${escapeAttrJs(q.id)}', ${idx})">${labelText}</button>`;
+      }).join('');
+
+      let explainHtml = '';
+      if (reveal) {
+        const ok = chosen === q.answer;
+        const optZhHtml = q.optionsZh
+          ? `<div style="margin-top:6px; color:#475569; font-size:12.5px;">${q.optionsZh.map(escapeHtml).join('<br>')}</div>`
+          : '';
+        explainHtml = `
+          <div class="explain-box ${ok ? 'ok' : 'bad'}">
+            <div class="title">${ok ? '✅ 答對了！' : `❌ 答錯了，正解是 ${escapeHtml(q.options[q.answer])}`}</div>
+            <div><strong>中文翻譯：</strong>${escapeHtml(q.zh)}</div>
+            ${optZhHtml}
+            <div style="margin-top:6px; white-space:pre-line;"><strong>詳解：</strong>${escapeHtml(q.explanation)}</div>
+            ${q._source ? `<div class="src-line"><span>${/^https:\/\//.test(q.sourceUrl || '') ? `出處：<a href="${escapeHtml(q.sourceUrl)}" target="_blank" rel="noopener noreferrer">${escapeHtml(q.sourceName)}</a>・${escapeHtml(q.license)}，已改編為題目` : `來源：${escapeHtml(q._source)}`}</span><button class="btn btn-outline btn-sm" onclick="deleteQuestion('${escapeAttrJs(q.id)}')">刪除這題</button></div>` : ''}
+          </div>
+        `;
+      }
+
+      const isLast = s.cursor === total - 1;
+      const rightBtn = (mode === 'exam' && isLast)
+        ? `<button class="btn btn-amber" onclick="submitExam()">交卷看成績</button>`
+        : `<button class="btn btn-primary" onclick="moveCursor(1)">${isLast ? '查看本次結算' : '下一題 →'}</button>`;
+
+      body.innerHTML = `
+        ${passageHtml}
+        ${audioHtml}
+        ${promptHtml}
+        <div class="opt-list">${optsHtml}</div>
+        ${explainHtml}
+        <div style="display:flex; justify-content:space-between; gap:8px; margin-top:16px;">
+          <button class="btn btn-outline" ${s.cursor === 0 ? 'disabled' : ''} onclick="moveCursor(-1)">← 上一題</button>
+          ${rightBtn}
+        </div>
+        ${mode === 'exam' && !isLast ? `<div style="text-align:right; margin-top:8px;"><button class="btn btn-outline btn-sm" onclick="submitExam()">提早交卷</button></div>` : ''}
+      `;
+    }
+
+    // =====================================================
+    // Mistakes View
+    // =====================================================
+    function removeMistake(qId) {
+      delete state.mistakes[qId];
+      saveState();
+      renderMistakes();
+      renderDashboard();
+      showToast('已從錯題本移出！');
+    }
+
+    function clearMasteredPrompt() {
+      const cnt = Object.keys(state.mistakes).length;
+      if (!cnt) return showToast('錯題本已經是空的');
+      if (!confirm(`確定要清空全部 ${cnt} 題錯題紀錄嗎？`)) return;
+      state.mistakes = {};
+      saveState();
+      renderMistakes();
+      renderDashboard();
+    }
+
+    function renderMistakes() {
+      const ids = Object.keys(state.mistakes).filter(id => !!getQuestion(id));
+      document.getElementById('mistake-count-label').textContent = `${ids.length} 題待複習`;
+      document.getElementById('btn-retry-mistakes').disabled = ids.length === 0;
+      document.getElementById('btn-retry-mistakes').textContent = ids.some(isDue) ? `複習今日到期 ${ids.filter(isDue).length} 題` : '重練全部錯題';
+      const listEl = document.getElementById('mistakes-list');
+
+      if (!ids.length) {
+        listEl.innerHTML = `<div class="empty-state">🎉 太厲害了！目前錯題本是空的。<br>繼續練習每日 20 題來保持手感吧。</div>`;
+        return;
+      }
+
+      listEl.innerHTML = ids.map(id => {
+        const q = getQuestion(id);
+        const info = state.mistakes[id];
+        const meta = CATEGORY_META[q.category] || { name: q.part, cls: '' };
+        return `
+          <div class="mistake-item">
+            <div style="display:flex; justify-content:space-between; align-items:center; gap:8px;">
+              <span class="tag ${meta.cls}">${q.showOptions ? q.part : meta.name}</span>
+              <span class="small-note" style="margin:0;">答錯 ${info.wrongCount} 次・答對進度 ${info.box || 0}/3・${isDue(id) ? '今日到期' : `${info.dueAt.slice(5)} 複習`}</span>
+            </div>
+            <div class="q">${escapeHtml(q.prompt)}</div>
+            <div class="ans">正確答案：${escapeHtml(q.options[q.answer])}</div>
+            <div class="exp"><strong>中譯：</strong>${escapeHtml(q.zh)}<br><strong>解析：</strong>${escapeHtml(q.explanation)}</div>
+            <div style="margin-top:8px;">
+              <button class="btn btn-outline btn-sm" onclick="removeMistake('${escapeAttrJs(q.id)}')">✓ 我學會了，移出錯題本</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // =====================================================
+    // Settings & Backup
+    // =====================================================
+    function renderSettings() {
+      const s = state.settings;
+      document.getElementById('set-goal').value = s.goalScore;
+      document.getElementById('set-daily-target').value = s.dailyTarget;
+      document.getElementById('set-deadline').value = s.deadline;
+      document.getElementById('set-rate').value = String(s.speechRate);
+      document.getElementById('set-silent').checked = !!s.silentMode;
+      document.getElementById('set-sound').checked = !!s.soundOn;
+
+      document.querySelectorAll('.persona-card').forEach(el => {
+        el.classList.toggle('active', el.dataset.persona === s.persona);
+      });
+    }
+
+    function setPersona(p) {
+      state.settings.persona = p;
+      saveState();
+      renderSettings();
+      renderNudgeBanner();
+      showToast('已切換催促教練人格！');
+    }
+
+    function saveSettings() {
+      state.settings.goalScore = Math.max(400, Math.min(990, Number(document.getElementById('set-goal').value) || 700));
+      state.settings.dailyTarget = Math.max(5, Math.min(40, Number(document.getElementById('set-daily-target').value) || 20));
+      state.settings.deadline = document.getElementById('set-deadline').value || '22:00';
+      state.settings.speechRate = Number(document.getElementById('set-rate').value) || 1;
+      state.settings.silentMode = document.getElementById('set-silent').checked;
+      state.settings.soundOn = document.getElementById('set-sound').checked;
+      saveState();
+      renderDashboard();
+      renderQuiz();
+    }
+
+    function openOverdueModal() {
+      const target = Number(state.settings.dailyTarget) || 20;
+      const done = (state.history[todayKey()] || { count: 0 }).count;
+      const left = Math.max(1, target - done);
+      const p = PERSONAS[state.settings.persona] || PERSONAS.gentle;
+      document.getElementById('modal-emoji').textContent = p.emoji;
+      document.getElementById('modal-title').textContent = p.modalTitle;
+      document.getElementById('modal-body').textContent = p.modalBody(left, state.settings.goalScore);
+      document.getElementById('nudge-modal').classList.add('open');
+      playBeep(520, 0.25);
+    }
+
+    function closeNudgeModal() {
+      document.getElementById('nudge-modal').classList.remove('open');
+    }
+
+    function requestNotifyPermission() {
+      if (!('Notification' in window)) {
+        showToast('此瀏覽器不支援系統通知');
+        return;
+      }
+      Notification.requestPermission().then(res => {
+        showToast(res === 'granted' ? '已開啟通知權限！' : '通知權限未開啟，將改用頁內催促彈窗');
+      });
+    }
+
+    function testNudgeNotification() {
+      const target = Number(state.settings.dailyTarget) || 20;
+      const done = (state.history[todayKey()] || { count: 0 }).count;
+      const left = Math.max(0, target - done);
+      const p = PERSONAS[state.settings.persona] || PERSONAS.gentle;
+      const text = left > 0 ? p.bannerUrgent(left) : p.bannerDone(target);
+
+      playBeep(700, 0.16);
+      showToast(text);
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification('多益 700 分每日衝刺提醒', { body: text, icon: './icon-192.png' });
+      }
+    }
+
+    function exportProgress() {
+      // Exclude API key by default for safety when exporting backups
+      const clone = JSON.parse(JSON.stringify(state));
+      if (clone.aiConfig) clone.aiConfig.apiKey = '';
+      const blob = new Blob([JSON.stringify(clone, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `toeic700-backup-${todayKey()}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('完整備份已下載（不含 API 金鑰）！');
+    }
+
+    function importProgress(ev) {
+      const file = ev.target.files[0];
+      ev.target.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const data = JSON.parse(reader.result);
+          if (!data || !data.history || !data.catStats) throw new Error('格式不符');
+          const base = defaultState();
+          const prevKey = state.aiConfig?.apiKey || '';
+          const prevCustom = state.customQuestions || [];
+          state = {
+            ...base,
+            ...data,
+            settings: { ...base.settings, ...(data.settings || {}) },
+            feedConfig: {
+              ...base.feedConfig,
+              ...(data.feedConfig || {}),
+              urls: Array.isArray(data.feedConfig?.urls) ? data.feedConfig.urls : state.feedConfig.urls
+            },
+            aiConfig: { ...base.aiConfig, ...(data.aiConfig || {}), apiKey: data.aiConfig?.apiKey || prevKey },
+            webConfig: { ...base.webConfig, ...(data.webConfig || {}) },
+            seenIds: data.seenIds || {},
+            customQuestions: Array.isArray(data.customQuestions) ? data.customQuestions : prevCustom
+          };
+          activeSession = null;
+          saveState();
+          ensureDailySession();
+          renderDashboard();
+          renderQuiz();
+          renderBank();
+          renderMistakes();
+          renderSettings();
+          showToast('備份還原成功！');
+        } catch (e) {
+          showToast('檔案格式錯誤，無法匯入');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function resetSeenHistory() {
+      if (!confirm('確定要重設「已做過題目」標記嗎？這只會讓全部題目重新變回未做新題，不會刪除打卡天數與總體正確率。')) return;
+      state.seenIds = {};
+      saveState();
+      renderDashboard();
+      renderBank();
+      showToast('已重設，全部題目重新納入新題池！');
+    }
+
+    function resetAllData() {
+      if (!confirm('確定要清空所有打卡紀錄、答題統計、錯題本與擴充題庫嗎？此動作無法復原。')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      questionCache = null;
+      activeSession = null;
+      ensureDailySession();
+      renderDashboard();
+      renderQuiz();
+      renderBank();
+      renderMistakes();
+      renderSettings();
+      showToast('已重置所有進度');
+    }
+
+    // Navigation
+    function switchTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(`view-${tab}`).classList.add('active');
+      document.querySelector(`.nav-btn[data-tab="${tab}"]`).classList.add('active');
+      if (tab === 'dashboard') renderDashboard();
+      if (tab === 'quiz') renderQuiz();
+      if (tab === 'bank') renderBank();
+      if (tab === 'mistakes') renderMistakes();
+      if (tab === 'settings') renderSettings();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // PWA Installation & Service Worker
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('btn-install-pwa').style.display = 'inline-flex';
+      document.getElementById('pwa-status-box').textContent = '✅ 偵測到支援全螢幕安裝！點擊下方「安裝到主畫面」即可像原生 App 一樣啟動。';
+    });
+
+    function installPWA() {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+    }
+
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').then(reg => reg.update().catch(() => {})).catch(() => {});
+      });
+    }
+
+    // Init + Auto-sync remote question feeds on load
+    ensureDailySession();
+    renderDashboard();
+    renderQuiz();
+    renderBank();
+    renderMistakes();
+    renderSettings();
+    let currentDay = todayKey();
+    setInterval(() => {
+      if (todayKey() !== currentDay) { currentDay = todayKey(); renderDashboard(); renderQuiz(); }
+      renderNudgeBanner();
+    }, 1000);
+
+    setTimeout(async () => {
+      if (shouldAutoSyncNow()) await syncAllFeeds(false);
+      autoTopUp();
+    }, 600);
+  </script>
+</body>
+</html>

@@ -1,0 +1,654 @@
+{
+  "name": "多益 700 分擴充題庫（39 題）",
+  "version": "2026-12-30-v3",
+  "description": "此檔案放在網站根目錄供 App 自動抓取示範；你也可把自己的題庫放到 GitHub Raw / Gist 並在 App「題庫」頁貼上網址自動同步。",
+  "questions": [
+    {
+      "id": "EX01",
+      "part": "Part 2",
+      "category": "listening",
+      "prompt": "Have the revised product catalogs arrived from the printing shop yet?",
+      "options": [
+        "A. They should be delivered before noon.",
+        "B. No, I haven't ordered lunch.",
+        "C. At the main entrance."
+      ],
+      "answer": 0,
+      "zh": "修改後的產品型錄從印刷廠送到了嗎？",
+      "optionsZh": [
+        "A. 應該會在中午前送達。",
+        "B. 不，我還沒點午餐。",
+        "C. 在正門口。"
+      ],
+      "explanation": "問句詢問型錄是否已送達，A 以預計送達時間「中午前」做自然回應。B 用 ordered 干擾，C 回答地點（Where）。"
+    },
+    {
+      "id": "EX02",
+      "part": "Part 2",
+      "category": "listening",
+      "prompt": "Why don't we take a quick break before reviewing the final slides?",
+      "options": [
+        "A. About forty-five minutes long.",
+        "B. That sounds like a great idea.",
+        "C. I broke the coffee mug yesterday."
+      ],
+      "answer": 1,
+      "zh": "我們在檢查最後的投影片前，何不先短暫休息一下？",
+      "optionsZh": [
+        "A. 大約四十五分鐘長。",
+        "B. 聽起來是個好主意。",
+        "C. 我昨天打破了馬克杯。"
+      ],
+      "explanation": "Why don't we...? 是提出建議的句型，並非真的詢問原因。B 表示贊同提議最符合對話邏輯，C 利用 break/broke 做干擾。"
+    },
+    {
+      "id": "EX03",
+      "part": "Part 2",
+      "category": "listening",
+      "prompt": "Do you happen to know which gate the flight to Singapore departs from?",
+      "options": [
+        "A. Twice a day during peak season.",
+        "B. Yes, I packed two suitcases.",
+        "C. Let me check the departure board over there."
+      ],
+      "answer": 2,
+      "zh": "你剛好知道飛往新加坡的班機從哪個登機門出發嗎？",
+      "optionsZh": [
+        "A. 旺季時一天兩班。",
+        "B. 是的，我打包了兩個行李箱。",
+        "C. 我看一下那邊的出發看板。"
+      ],
+      "explanation": "C 屬於多益高頻間接回答，表示現在要去查看板確認登機門。A 回答頻率，B 答非所問。"
+    },
+    {
+      "id": "EX04",
+      "part": "Part 2",
+      "category": "listening",
+      "prompt": "Mr. Sato won't be able to attend the client dinner tonight.",
+      "options": [
+        "A. That's fine, I'll inform the restaurant.",
+        "B. Around seven o'clock near the station.",
+        "C. Yes, he attended last year."
+      ],
+      "answer": 0,
+      "zh": "佐藤先生今晚無法參加客戶晚宴了。",
+      "optionsZh": [
+        "A. 沒關係，我會通知餐廳。",
+        "B. 大約七點在車站附近。",
+        "C. 是的，他去年有參加。"
+      ],
+      "explanation": "面對陳述句「某人不能出席晚宴」，A 提供合理的後續處理方式（通知餐廳），最符合職場互動。"
+    },
+    {
+      "id": "EX05",
+      "part": "Part 5",
+      "category": "grammar",
+      "prompt": "All invoices must be approved by the finance director ______ they are issued to clients.",
+      "options": [
+        "A. despite",
+        "B. before",
+        "C. during",
+        "D. because of"
+      ],
+      "answer": 1,
+      "zh": "所有發票在開立給客戶之前，都必須經由財務總監核准。",
+      "explanation": "空格後是完整子句「they are issued to clients」，必須選從屬連接詞 before。其餘三項均為介系詞，後只能接名詞或動名詞。"
+    },
+    {
+      "id": "EX06",
+      "part": "Part 5",
+      "category": "grammar",
+      "prompt": "The annual technology summit ______ in Taipei last November attracted over 2,000 visitors.",
+      "options": [
+        "A. hold",
+        "B. holding",
+        "C. held",
+        "D. was held"
+      ],
+      "answer": 2,
+      "zh": "去年十一月在台北舉行的年度科技高峰會吸引了超過兩千名訪客。",
+      "explanation": "句子的主要動詞已是 attracted，summit 與 hold 為被動關係，故此處用過去分詞 held（= which was held）作後位修飾。"
+    },
+    {
+      "id": "EX07",
+      "part": "Part 5",
+      "category": "grammar",
+      "prompt": "Had the shipping team checked the address label carefully, the parcel ______ to the wrong city.",
+      "options": [
+        "A. will not send",
+        "B. would not be sending",
+        "C. had not been sent",
+        "D. would not have been sent"
+      ],
+      "answer": 3,
+      "zh": "如果出貨團隊當初有仔細檢查地址標籤，這個包裹就不會被寄到錯誤的城市了。",
+      "explanation": "句首為與過去事實相反的假設倒裝（Had + S + p.p.），主要子句必須搭配 would/could/might have + p.p.；包裹是被寄出，故採被動式 would not have been sent。"
+    },
+    {
+      "id": "EX08",
+      "part": "Part 5",
+      "category": "grammar",
+      "prompt": "Customers are asked to keep their receipts ______ they need to exchange a defective item.",
+      "options": [
+        "A. in case",
+        "B. as long as",
+        "C. rather than",
+        "D. even though"
+      ],
+      "answer": 0,
+      "zh": "請顧客保留收據，以防需要更換瑕疵商品。",
+      "explanation": "in case 表達「以防／萬一……」，完全符合保留收據的商業公告語境。as long as（只要）、even though（儘管）語意不符。"
+    },
+    {
+      "id": "EX09",
+      "part": "Part 5",
+      "category": "grammar",
+      "prompt": "Not only the warehouse roof ______ also the loading dock lights will be replaced this summer.",
+      "options": [
+        "A. and",
+        "B. or",
+        "C. but",
+        "D. nor"
+      ],
+      "answer": 2,
+      "zh": "今年夏天不僅要更換倉庫屋頂，還要更換裝卸碼頭的燈具。",
+      "explanation": "對等連接詞固定搭配為 not only A but also B（不僅 A 而且 B），故選 but。"
+    },
+    {
+      "id": "EX10",
+      "part": "Part 5",
+      "category": "pos",
+      "prompt": "Ms. Lin was praised for handling the customer complaint with remarkable ______.",
+      "options": [
+        "A. profession",
+        "B. professional",
+        "C. professionally",
+        "D. professionalism"
+      ],
+      "answer": 3,
+      "zh": "林小姐因以卓越的專業態度處理客訴而受到讚揚。",
+      "explanation": "介系詞 with 加形容詞 remarkable 後方需接抽象名詞，表示「專業素養／專業態度」應選 professionalism。"
+    },
+    {
+      "id": "EX11",
+      "part": "Part 5",
+      "category": "pos",
+      "prompt": "Energy costs have decreased ______ since the factory installed LED lighting.",
+      "options": [
+        "A. substantially",
+        "B. substantial",
+        "C. substance",
+        "D. substantiate"
+      ],
+      "answer": 0,
+      "zh": "自從工廠安裝 LED 照明以來，能源成本已大幅下降。",
+      "explanation": "空格位於現在完成式動詞 have decreased 之後，需用副詞 substantially（大幅地／顯著地）來修飾動詞。"
+    },
+    {
+      "id": "EX12",
+      "part": "Part 5",
+      "category": "pos",
+      "prompt": "All temporary staff must attend a ______ orientation session on Monday morning.",
+      "options": [
+        "A. mandate",
+        "B. mandatory",
+        "C. mandatorily",
+        "D. mandates"
+      ],
+      "answer": 1,
+      "zh": "所有臨時員工都必須參加週一早上的必修迎新說明會。",
+      "explanation": "冠詞 a 與名詞 orientation session 之間需填入形容詞，故選 mandatory（強制性的／必修的）。"
+    },
+    {
+      "id": "EX13",
+      "part": "Part 5",
+      "category": "pos",
+      "prompt": "The airline apologized for the ______ caused by yesterday's system outage.",
+      "options": [
+        "A. inconvenient",
+        "B. inconveniently",
+        "C. inconvenience",
+        "D. conveniences"
+      ],
+      "answer": 2,
+      "zh": "該航空公司為昨日系統中斷所造成的不便致歉。",
+      "explanation": "apologize for the inconvenience（為造成的不便致歉）為商務書信固定搭配，the 後需接名詞 inconvenience。"
+    },
+    {
+      "id": "EX14",
+      "part": "Part 5",
+      "category": "vocab",
+      "prompt": "Please ______ your flight reservation at least 24 hours prior to departure.",
+      "options": [
+        "A. confirm",
+        "B. collapse",
+        "C. interrupt",
+        "D. surround"
+      ],
+      "answer": 0,
+      "zh": "請至少在出發前 24 小時確認您的航班預訂。",
+      "explanation": "confirm a reservation 為多益旅遊與商務超高頻搭配詞，表示「確認預訂」。"
+    },
+    {
+      "id": "EX15",
+      "part": "Part 5",
+      "category": "vocab",
+      "prompt": "The pharmacy chain announced plans to ______ its operations into three new provinces.",
+      "options": [
+        "A. delay",
+        "B. expand",
+        "C. cancel",
+        "D. repair"
+      ],
+      "answer": 1,
+      "zh": "這家連鎖藥局宣布計畫將業務拓展至三個新省份。",
+      "explanation": "expand operations into... 表示「將營運拓展至……」，是企業擴張新聞常見動詞。"
+    },
+    {
+      "id": "EX16",
+      "part": "Part 5",
+      "category": "vocab",
+      "prompt": "Participants who submit feedback online are ______ for a 15% coupon on their next order.",
+      "options": [
+        "A. vacant",
+        "B. punctual",
+        "C. eligible",
+        "D. reluctant"
+      ],
+      "answer": 2,
+      "zh": "在線上提交回饋的參加者有資格獲得下次訂單八五折優惠券。",
+      "explanation": "be eligible for 為必考片語，意指「符合……資格／有權獲得……」。"
+    },
+    {
+      "id": "EX17",
+      "part": "Part 5",
+      "category": "vocab",
+      "prompt": "Because of budget cuts, management decided to ______ non-essential business trips.",
+      "options": [
+        "A. celebrate",
+        "B. furnish",
+        "C. encourage",
+        "D. postpone"
+      ],
+      "answer": 3,
+      "zh": "由於預算削減，管理層決定延後非必要的出差行程。",
+      "explanation": "budget cuts（預算削減）對應合理措施為 postpone（延後）非必要出差。"
+    },
+    {
+      "id": "EX18",
+      "part": "Part 6",
+      "category": "reading",
+      "passage": "To: All Project Leads\nSubject: Updated Cloud Storage Policy\n\nEffective July 1, our IT team will enforce a 50 GB archive limit per shared folder. ______, teams storing large raw video files should transfer completed projects to the external cold-storage drive before the end of June.",
+      "prompt": "Choose the best transition word for the blank.",
+      "options": [
+        "A. Therefore",
+        "B. However",
+        "C. Otherwise",
+        "D. Meanwhile"
+      ],
+      "answer": 0,
+      "zh": "選出最適合填入空格的轉折詞。",
+      "explanation": "前句說明新規定「上限 50 GB」，後句給出因應行動「把大型影音檔移到外接硬碟」，兩句屬於明確的因果關係，故選 Therefore（因此）。"
+    },
+    {
+      "id": "EX19",
+      "part": "Part 7",
+      "category": "reading",
+      "passage": "ANNOUNCEMENT — Metro Library Renovations\nStarting Monday, May 4, the second-floor reading room will close for carpet installation and lighting upgrades. During the two-week project, books from the second floor may still be requested through the online catalog and picked up at the ground-floor circulation desk. Normal hours will resume on May 18.",
+      "prompt": "How can patrons borrow second-floor books during the renovation?",
+      "options": [
+        "A. By visiting the warehouse after 6:00 P.M.",
+        "B. By ordering them online and picking them up downstairs.",
+        "C. By sending a written request to the city council.",
+        "D. Second-floor books cannot be borrowed until June."
+      ],
+      "answer": 1,
+      "zh": "整修期間讀者要如何借閱二樓的書籍？",
+      "explanation": "文中第二句說明：可透過線上目錄預約（requested through the online catalog），並在一樓流通櫃台取書（picked up at the ground-floor circulation desk）。"
+    },
+    {
+      "id": "EX20",
+      "part": "Part 7",
+      "category": "reading",
+      "passage": "ANNOUNCEMENT — Metro Library Renovations\nStarting Monday, May 4, the second-floor reading room will close for carpet installation and lighting upgrades. During the two-week project, books from the second floor may still be requested through the online catalog and picked up at the ground-floor circulation desk. Normal hours will resume on May 18.",
+      "prompt": "When is the second-floor reading room expected to reopen?",
+      "options": [
+        "A. May 4",
+        "B. May 11",
+        "C. May 18",
+        "D. May 25"
+      ],
+      "answer": 2,
+      "zh": "二樓閱覽室預計什麼時候重新開放？",
+      "explanation": "公告最後一句寫明 Normal hours will resume on May 18（五月十八日恢復正常開放）。"
+    },
+    {
+      "id": "N3L01",
+      "part": "Part 2",
+      "category": "listening",
+      "prompt": "Who's picking up the clients from the airport?",
+      "options": [
+        "A. At Terminal 2.",
+        "B. I thought Kevin was.",
+        "C. A direct flight."
+      ],
+      "answer": 1,
+      "zh": "誰要去機場接客戶？",
+      "optionsZh": [
+        "A. 在第二航廈。",
+        "B. 我以為是 Kevin。",
+        "C. 直飛班機。"
+      ],
+      "explanation": "Who 問人，B 用「我以為是……」間接回答。A 答地點，C 用 flight 聯想 airport 干擾。"
+    },
+    {
+      "id": "N3L02",
+      "part": "Part 2",
+      "category": "listening",
+      "prompt": "Hasn't the maintenance team fixed the air conditioner yet?",
+      "options": [
+        "A. They're waiting for a part.",
+        "B. It's quite warm outside.",
+        "C. Yes, a fixed price."
+      ],
+      "answer": 0,
+      "zh": "維修團隊還沒把冷氣修好嗎？",
+      "optionsZh": [
+        "A. 他們在等零件。",
+        "B. 外面滿熱的。",
+        "C. 對，固定價格。"
+      ],
+      "explanation": "A 說明還沒修好的原因，是間接回答。C 用 fixed 的另一個意思（固定的）干擾。"
+    },
+    {
+      "id": "N3L03",
+      "part": "Part 2",
+      "category": "listening",
+      "prompt": "Where can I find the sign-up sheet for the workshop?",
+      "options": [
+        "A. Until next Wednesday.",
+        "B. A new shopping center.",
+        "C. It's all done online now."
+      ],
+      "answer": 2,
+      "zh": "工作坊的報名表在哪裡？",
+      "optionsZh": [
+        "A. 到下週三。",
+        "B. 一間新的購物中心。",
+        "C. 現在都改線上報名了。"
+      ],
+      "explanation": "問地點卻沒有地點可答，C 說明改為線上報名，等於回答「沒有紙本」。B 用 shop 的相似音干擾。"
+    },
+    {
+      "id": "N3L04",
+      "part": "Part 2",
+      "category": "listening",
+      "prompt": "How did the product demonstration go?",
+      "options": [
+        "A. By express train.",
+        "B. Better than we expected.",
+        "C. In the demonstration room."
+      ],
+      "answer": 1,
+      "zh": "產品展示進行得如何？",
+      "optionsZh": [
+        "A. 搭快車。",
+        "B. 比我們預期的好。",
+        "C. 在展示間。"
+      ],
+      "explanation": "How did ... go? 問事情進行得如何，不是問交通方式。C 重複 demonstration 干擾。"
+    },
+    {
+      "id": "N3L05",
+      "part": "Part 2",
+      "category": "listening",
+      "prompt": "Should we order more brochures or wait until next month?",
+      "options": [
+        "A. We still have three boxes left.",
+        "B. Yes, they are.",
+        "C. The order number is on the back."
+      ],
+      "answer": 0,
+      "zh": "我們要加訂小冊子，還是等到下個月？",
+      "optionsZh": [
+        "A. 我們還剩三箱。",
+        "B. 是的，它們是。",
+        "C. 訂單編號在背面。"
+      ],
+      "explanation": "選擇疑問句不能用 Yes/No 回答。A 說還有三箱，暗示可以等。C 重複 order 干擾。"
+    },
+    {
+      "id": "N3L06",
+      "part": "Part 2",
+      "category": "listening",
+      "prompt": "Would you mind sending me the revised floor plan?",
+      "options": [
+        "A. On the ninth floor.",
+        "B. He changed his mind.",
+        "C. Not at all. I'll do it right away."
+      ],
+      "answer": 2,
+      "zh": "可以把修改後的平面圖寄給我嗎？",
+      "optionsZh": [
+        "A. 在九樓。",
+        "B. 他改變主意了。",
+        "C. 沒問題，我馬上寄。"
+      ],
+      "explanation": "Would you mind...? 直譯是「你介意……嗎」，Not at all 表示不介意，也就是答應。A、B 分別重複 floor、mind 干擾。"
+    },
+    {
+      "id": "N3L07",
+      "part": "Part 2",
+      "category": "listening",
+      "prompt": "When is the rent due?",
+      "options": [
+        "A. The first of every month.",
+        "B. For a two-bedroom apartment.",
+        "C. Due to the weather."
+      ],
+      "answer": 0,
+      "zh": "房租什麼時候要繳？",
+      "optionsZh": [
+        "A. 每個月一號。",
+        "B. 兩房公寓的。",
+        "C. 因為天氣的關係。"
+      ],
+      "explanation": "When 問時間，due 在這裡是「到期、應繳」。C 用 due to（由於）干擾。"
+    },
+    {
+      "id": "N3L08",
+      "part": "Part 2",
+      "category": "listening",
+      "prompt": "The projector in Room 5 isn't working.",
+      "options": [
+        "A. Yes, I work on Fridays.",
+        "B. Let's move to another room, then.",
+        "C. A project manager."
+      ],
+      "answer": 1,
+      "zh": "5 號會議室的投影機壞了。",
+      "optionsZh": [
+        "A. 是的，我週五上班。",
+        "B. 那我們換一間吧。",
+        "C. 一位專案經理。"
+      ],
+      "explanation": "陳述句要聽「對方怎麼處理問題」，B 提出解決辦法。A、C 分別用 work、project 的相似音干擾。"
+    },
+    {
+      "id": "N3R11",
+      "part": "Part 7",
+      "category": "reading",
+      "passage": "To: Rachel Ng\nFrom: Daniel Ortiz, Seabright Catering\nDate: March 3\nSubject: Your March 20 event\n\nDear Ms. Ng,\n\nThank you for choosing Seabright Catering for your company's anniversary lunch. We have reserved March 20 for you and can serve up to 80 guests.\n\nTo confirm the booking, please return the signed agreement and a 25 percent deposit by March 10. The final number of guests is due one week before the event. If anyone in your group has a food allergy, please note it on the attached form so our chefs can prepare a separate meal at no extra charge.\n\nDaniel Ortiz",
+      "prompt": "Why did Mr. Ortiz write the e-mail?",
+      "options": [
+        "A. To apologize for a billing error",
+        "B. To explain how to finalize a reservation",
+        "C. To invite a client to an anniversary party",
+        "D. To announce a change in the menu"
+      ],
+      "answer": 1,
+      "zh": "Ortiz 先生為什麼寫這封信？",
+      "explanation": "信中重點是「To confirm the booking, please return the signed agreement and a 25 percent deposit」，說明如何完成預訂。週年午餐是客戶辦的，不是他邀請客戶，所以 C 不對。"
+    },
+    {
+      "id": "N3R12",
+      "part": "Part 7",
+      "category": "reading",
+      "passage": "To: Rachel Ng\nFrom: Daniel Ortiz, Seabright Catering\nDate: March 3\nSubject: Your March 20 event\n\nDear Ms. Ng,\n\nThank you for choosing Seabright Catering for your company's anniversary lunch. We have reserved March 20 for you and can serve up to 80 guests.\n\nTo confirm the booking, please return the signed agreement and a 25 percent deposit by March 10. The final number of guests is due one week before the event. If anyone in your group has a food allergy, please note it on the attached form so our chefs can prepare a separate meal at no extra charge.\n\nDaniel Ortiz",
+      "prompt": "By what date should Ms. Ng provide the final number of guests?",
+      "options": [
+        "A. March 3",
+        "B. March 10",
+        "C. March 13",
+        "D. March 20"
+      ],
+      "answer": 2,
+      "zh": "Ng 女士最晚哪一天要提供確定人數？",
+      "explanation": "最終人數要在活動前一週提供，活動是 3 月 20 日，往前一週是 3 月 13 日。3 月 10 日是繳回合約與訂金的期限。"
+    },
+    {
+      "id": "N3R13",
+      "part": "Part 7",
+      "category": "reading",
+      "passage": "To: Rachel Ng\nFrom: Daniel Ortiz, Seabright Catering\nDate: March 3\nSubject: Your March 20 event\n\nDear Ms. Ng,\n\nThank you for choosing Seabright Catering for your company's anniversary lunch. We have reserved March 20 for you and can serve up to 80 guests.\n\nTo confirm the booking, please return the signed agreement and a 25 percent deposit by March 10. The final number of guests is due one week before the event. If anyone in your group has a food allergy, please note it on the attached form so our chefs can prepare a separate meal at no extra charge.\n\nDaniel Ortiz",
+      "prompt": "What is offered free of charge?",
+      "options": [
+        "A. A special meal for guests with allergies",
+        "B. Transportation to the venue",
+        "C. Table decorations",
+        "D. A meeting with the chef"
+      ],
+      "answer": 0,
+      "zh": "哪一項是免費提供的？",
+      "explanation": "信中說有食物過敏者可由主廚另外準備餐點 at no extra charge（不另收費）。"
+    },
+    {
+      "id": "N3R21",
+      "part": "Part 7",
+      "category": "reading",
+      "passage": "NOTICE TO RESIDENTS\n\nThe parking garage at Linden Tower will be repainted from Monday, August 11, to Wednesday, August 13. Level 1 will be closed on Monday, Level 2 on Tuesday, and Level 3 on Wednesday. Residents must move their vehicles from the affected level by 7:00 A.M. on the day of the work.\n\nWhile the work is under way, residents may park free of charge at the public lot on Grove Street by showing their building ID card to the attendant. Vehicles left on a closed level will be towed at the owner's expense.",
+      "prompt": "When must vehicles be moved from Level 2?",
+      "options": [
+        "A. By 7:00 A.M. on Monday",
+        "B. By 7:00 A.M. on Tuesday",
+        "C. By 7:00 P.M. on Tuesday",
+        "D. By 7:00 A.M. on Wednesday"
+      ],
+      "answer": 1,
+      "zh": "二樓的車最晚什麼時候要移走？",
+      "explanation": "二樓在週二封閉，而車輛須在施工當天早上 7 點前移走，兩個資訊要合起來看。"
+    },
+    {
+      "id": "N3R22",
+      "part": "Part 7",
+      "category": "reading",
+      "passage": "NOTICE TO RESIDENTS\n\nThe parking garage at Linden Tower will be repainted from Monday, August 11, to Wednesday, August 13. Level 1 will be closed on Monday, Level 2 on Tuesday, and Level 3 on Wednesday. Residents must move their vehicles from the affected level by 7:00 A.M. on the day of the work.\n\nWhile the work is under way, residents may park free of charge at the public lot on Grove Street by showing their building ID card to the attendant. Vehicles left on a closed level will be towed at the owner's expense.",
+      "prompt": "What do residents need in order to park free on Grove Street?",
+      "options": [
+        "A. A parking permit from the city",
+        "B. A receipt from the building office",
+        "C. An advance reservation",
+        "D. A building ID card"
+      ],
+      "answer": 3,
+      "zh": "住戶要在 Grove Street 免費停車需要什麼？",
+      "explanation": "公告寫明 by showing their building ID card to the attendant（向管理員出示大樓識別證）。"
+    },
+    {
+      "id": "N3R23",
+      "part": "Part 7",
+      "category": "reading",
+      "passage": "NOTICE TO RESIDENTS\n\nThe parking garage at Linden Tower will be repainted from Monday, August 11, to Wednesday, August 13. Level 1 will be closed on Monday, Level 2 on Tuesday, and Level 3 on Wednesday. Residents must move their vehicles from the affected level by 7:00 A.M. on the day of the work.\n\nWhile the work is under way, residents may park free of charge at the public lot on Grove Street by showing their building ID card to the attendant. Vehicles left on a closed level will be towed at the owner's expense.",
+      "prompt": "What will happen to vehicles that are not moved?",
+      "options": [
+        "A. They will be taken away.",
+        "B. They will be repainted.",
+        "C. Their owners will lose their ID cards.",
+        "D. They will be moved to Level 1."
+      ],
+      "answer": 0,
+      "zh": "沒有移走的車會怎樣？",
+      "explanation": "towed 是「拖吊」，選項 A 用 taken away 換句話說。同義改寫是 Part 7 最常見的出題方式。"
+    },
+    {
+      "id": "N3R31",
+      "part": "Part 7",
+      "category": "reading",
+      "passage": "Marla Kim [9:12 A.M.]: Hi, Ben. The Hartwell order is supposed to ship today, but we are 40 units short.\nBen Torres [9:14 A.M.]: The second production line was down yesterday. It's running again now.\nMarla Kim [9:15 A.M.]: Can you finish the remaining units by 3:00? The truck leaves at 4:00.\nBen Torres [9:17 A.M.]: That won't be a problem. I'll bring in two people from the first line.\nMarla Kim [9:18 A.M.]: Great. I'll let Hartwell know everything is on schedule.",
+      "prompt": "What problem does Ms. Kim mention?",
+      "options": [
+        "A. A truck has broken down.",
+        "B. A customer canceled an order.",
+        "C. An order is incomplete.",
+        "D. An address is incorrect."
+      ],
+      "answer": 2,
+      "zh": "Kim 女士提到什麼問題？",
+      "explanation": "we are 40 units short 表示還缺 40 個，也就是訂單數量不足，對應 incomplete。"
+    },
+    {
+      "id": "N3R32",
+      "part": "Part 7",
+      "category": "reading",
+      "passage": "Marla Kim [9:12 A.M.]: Hi, Ben. The Hartwell order is supposed to ship today, but we are 40 units short.\nBen Torres [9:14 A.M.]: The second production line was down yesterday. It's running again now.\nMarla Kim [9:15 A.M.]: Can you finish the remaining units by 3:00? The truck leaves at 4:00.\nBen Torres [9:17 A.M.]: That won't be a problem. I'll bring in two people from the first line.\nMarla Kim [9:18 A.M.]: Great. I'll let Hartwell know everything is on schedule.",
+      "prompt": "At 9:17 A.M., what does Mr. Torres mean when he writes, \"That won't be a problem\"?",
+      "options": [
+        "A. He can repair the truck.",
+        "B. He can meet the deadline.",
+        "C. He agrees to call Hartwell.",
+        "D. He will work on the first line."
+      ],
+      "answer": 1,
+      "zh": "9:17 Torres 先生寫「That won't be a problem」是什麼意思？",
+      "explanation": "要看前一句：Kim 問能否在 3 點前完成剩下的數量，他回答沒問題，表示趕得上期限。"
+    },
+    {
+      "id": "N3R33",
+      "part": "Part 7",
+      "category": "reading",
+      "passage": "Marla Kim [9:12 A.M.]: Hi, Ben. The Hartwell order is supposed to ship today, but we are 40 units short.\nBen Torres [9:14 A.M.]: The second production line was down yesterday. It's running again now.\nMarla Kim [9:15 A.M.]: Can you finish the remaining units by 3:00? The truck leaves at 4:00.\nBen Torres [9:17 A.M.]: That won't be a problem. I'll bring in two people from the first line.\nMarla Kim [9:18 A.M.]: Great. I'll let Hartwell know everything is on schedule.",
+      "prompt": "What will Ms. Kim most likely do next?",
+      "options": [
+        "A. Hire two new employees",
+        "B. Delay the shipment",
+        "C. Inspect the production line",
+        "D. Contact a customer"
+      ],
+      "answer": 3,
+      "zh": "Kim 女士接下來最可能做什麼？",
+      "explanation": "最後一句 I'll let Hartwell know 表示她會聯絡客戶 Hartwell。"
+    },
+    {
+      "id": "N3R41",
+      "part": "Part 6",
+      "category": "reading",
+      "passage": "Dear Mr. Albright,\n\nWe received your request to return the wireless keyboard you purchased on May 2. Items may be returned within 30 days of purchase, provided that they are in their original packaging. ______, your purchase qualifies for a full refund.\n\nPlease print the enclosed label and attach it to the box. Once we have ______ the item, the refund will be issued to your credit card within five business days.",
+      "prompt": "Choose the best word or phrase for the first blank.",
+      "options": [
+        "A. Nevertheless",
+        "B. Accordingly",
+        "C. For instance",
+        "D. Otherwise"
+      ],
+      "answer": 1,
+      "zh": "第一個空格應填哪個轉折詞？",
+      "explanation": "前句說明退貨條件，後句說「你的商品符合全額退款」，是依條件得出的結果，用 Accordingly（因此）。Nevertheless 表轉折，For instance 表舉例，Otherwise 表否則。"
+    },
+    {
+      "id": "N3R42",
+      "part": "Part 6",
+      "category": "reading",
+      "passage": "Dear Mr. Albright,\n\nWe received your request to return the wireless keyboard you purchased on May 2. Items may be returned within 30 days of purchase, provided that they are in their original packaging. ______, your purchase qualifies for a full refund.\n\nPlease print the enclosed label and attach it to the box. Once we have ______ the item, the refund will be issued to your credit card within five business days.",
+      "prompt": "Choose the best word for the second blank.",
+      "options": [
+        "A. receive",
+        "B. receiving",
+        "C. receipt",
+        "D. received"
+      ],
+      "answer": 3,
+      "zh": "第二個空格應填哪個字形？",
+      "explanation": "have 後面接過去分詞構成現在完成式，所以選 received。"
+    }
+  ]
+}
